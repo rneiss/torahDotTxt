@@ -14,6 +14,7 @@ from fetch import UPDATED, cache_path, links_path, load_config, versions
 
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
+CONFIG = load_config()
 KEEP = {"b", "strong", "i", "em", "big", "small", "sup", "sub", "br", "span", "u"}
 dropped = Counter()
 unlinked = Counter()  # cross-references to books this site does not have
@@ -275,13 +276,32 @@ def footer(root):
 </footer>"""
 
 
+def preview(title):
+    """What apps show when someone shares a link, and the browser tab's icon."""
+    tagline = escape(CONFIG["tagline"])
+    return f"""<meta name="description" content="{tagline}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{escape(CONFIG["site_title"])}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{tagline}">
+<meta property="og:image" content="{escape(CONFIG["site_url"])}preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{escape(CONFIG["site_title"])}: {tagline}">
+<meta name="twitter:card" content="summary_large_image">"""
+
+
 def page(title, content, depth, site, skip="main"):
+    name = escape(title) + ("" if title == site else " – " + escape(site))
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)}{"" if title == site else " – " + escape(site)}</title>
+<title>{name}</title>
+{preview(name)}
+<link rel="icon" type="image/png" href="{'../' * depth}icon.png">
+<link rel="apple-touch-icon" href="{'../' * depth}icon.png">
 <link rel="stylesheet" href="{'../' * depth}style.css">
 </head>
 <body>
@@ -437,7 +457,7 @@ def run_book(book, site, allowed):
 
 
 def main():
-    config = load_config()
+    config = CONFIG
     site = config["site_title"]
     shutil.rmtree(DIST, ignore_errors=True)
     used = []
@@ -461,7 +481,8 @@ def main():
     write(DIST / "credits.html", page("Versions and licenses",
           "<h1>Versions and licenses</h1>\n<p>All texts come from the Sefaria export. Footnotes were moved below each passage, "
           "and some commentaries combine more than one translation. Texts marked CC-BY-NC may not be used commercially.</p>\n<ul>" + "\n".join(dict.fromkeys(used)) + "</ul>", 0, site))
-    shutil.copy(ROOT / "style.css", DIST)
+    for name in ("style.css", "preview.png", "icon.png"):
+        shutil.copy(ROOT / name, DIST)
     (DIST / ".nojekyll").touch()
     if unlinked:
         print("  references left as plain text:", dict(unlinked))

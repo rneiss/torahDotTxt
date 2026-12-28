@@ -2,6 +2,7 @@
 # disappears; build.py fails if its license is not in allowed_licenses.
 site_title = "Torah.txt"
 tagline = "Jewish texts, plain and simple. The rest is commentary (and it's collapsed by default.)"
+site_url = "https://rneiss.github.io/torahDotTxt/"  # link previews need the full address of the image
 allowed_licenses = ["Public Domain", "CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC"]
 
 # In order. Each book is described in books/<name>.toml.
