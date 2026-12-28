@@ -315,7 +315,7 @@ def credits(texts):
     return rows
 
 
-SECTIONS = {"Torah": "תורה", "Nevi’im": "נביאים", "Ketuvim": "כתובים"}  # headings on the home page
+SECTIONS = {"Torah": "תורה", "Prophets": "נביאים", "Writings": "כתובים"}  # headings on the home page
 GROUPS = {"Targum": "תרגום", "Rishonim": "ראשונים", "Acharonim": "אחרונים", "Modern": "מודרניים"}
 
 

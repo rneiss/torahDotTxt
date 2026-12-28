@@ -70,7 +70,7 @@ body:has(#show-he:checked) .commentary summary { font-size: 1.05rem; }
 .verses:focus { outline: none; }
 .footnote-marker a { text-decoration: none; }
 
-/* Home page: Torah, Nevi'im and Ketuvim */
+/* Home page: Torah, Prophets and Writings */
 .section { margin: 1rem 0; }
 .section > summary { color: inherit; }
 .section h2 { display: inline; font-size: 1.3rem; }
