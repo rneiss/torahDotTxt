@@ -6,13 +6,38 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 9 3 * *"  # the 3rd of each month, after Sefaria refreshes its export
+    - cron: "23 */3 * * *"  # every three hours, but builds only if talmudDotTxt has changed
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
+  # Each site uses files from the other repo, so it has to be rebuilt when that one changes.
+  # The live site says which version of the other repo it was built with.
+  check:
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      build: ${{ steps.compare.outputs.build }}
+    steps:
+      - id: compare
+        env:
+          OWNER: ${{ github.repository_owner }}
+          ROUTINE: ${{ github.event.schedule == '23 */3 * * *' }}
+        run: |
+          build=true
+          if [ "$ROUTINE" = true ]; then
+            latest=$(git ls-remote "https://github.com/$OWNER/talmudDotTxt" HEAD | cut -f1)
+            built=$(curl -fsS "https://$OWNER.github.io/torahDotTxt/companion-version.txt?$GITHUB_RUN_ID" || true)
+            echo "latest: $latest, built with: $built"
+            if [ -z "$latest" ] || [ "$latest" = "$built" ]; then build=false; fi
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: check
+    if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:
@@ -36,10 +61,11 @@ jobs:
       # Always a fresh download from the Sefaria export; the texts are never stored in the repo.
       - run: python fetch.py
       - run: python build.py
+      - run: git -C ../talmudDotTxt rev-parse HEAD > dist/companion-version.txt
       # Also counts as activity, so GitHub does not pause the schedule after 60 quiet days.
-      # Skipped on pushes, so nobody has to pull before their next push.
+      # Only on the monthly and manual runs, so nobody has to pull before most pushes.
       - name: Commit the new date
-        if: github.event_name != 'push'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 9 3 * *'
         run: |
           git config user.name "${{ github.repository_owner }}"
           git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
