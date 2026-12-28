@@ -4,12 +4,13 @@ import json, re, shutil, sys
 from bisect import bisect_left
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from datetime import date
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-from fetch import cache_path, links_path, load_config, versions
+from fetch import UPDATED, cache_path, links_path, load_config, versions
 
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
@@ -248,12 +249,22 @@ def hidden(html):
     return f'<span class="vh">{html}</span>'
 
 
+HE_MONTHS = "ינואר פברואר מרץ אפריל מאי יוני יולי אוגוסט ספטמבר אוקטובר נובמבר דצמבר".split()
+
+
+def last_updated():
+    day = date.fromisoformat(UPDATED.read_text().strip())
+    return f'<time datetime="{day}">' + label(f"Last updated {day:%B} {day.day}, {day.year}",
+                                              f"עודכן לאחרונה ב־{day.day} ב{HE_MONTHS[day.month - 1]} {day.year}") + "</time>"
+
+
 def footer(root):
     """The footer on every page. `root` is the relative path to the home page's folder."""
     return f"""<footer>
 <p><a href="{root}about.html">{label("About", "אודות")}</a></p>
 <p>{label("Texts from", "הטקסטים מאתר")} <a href="https://www.sefaria.org/">{label("Sefaria", "ספריא")}</a>.
 <a href="{root}credits.html">{label("Versions and licenses", "מהדורות ורישיונות")}</a>.</p>
+<p>{last_updated()}</p>
 </footer>"""
 
 

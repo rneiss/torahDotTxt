@@ -7,11 +7,6 @@ on:
   schedule:
     - cron: "17 9 3 * *"  # the 3rd of each month, after Sefaria refreshes its export
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -20,6 +15,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write  # to commit last-updated.txt
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -28,6 +25,15 @@ jobs:
       # Always a fresh download from the Sefaria export; the texts are never stored in the repo.
       - run: python fetch.py
       - run: python build.py
+      # Also counts as activity, so GitHub does not pause the schedule after 60 quiet days.
+      # Skipped on pushes, so nobody has to pull before their next push.
+      - name: Commit the new date
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git add last-updated.txt
+          git diff --cached --quiet || { git commit -m "Update texts from the Sefaria export"; git push; }
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -35,6 +41,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -13,7 +13,7 @@ python3 fetch.py    # download the texts into cache/ (several minutes the first 
 python3 build.py    # write the site to dist/
 ```
 
-`python3 fetch.py --refresh` downloads everything again. Pushing to `main` builds and publishes the site with the latest texts from the export, and so does a scheduled run on the 3rd of each month.
+`python3 fetch.py --refresh` downloads everything again. Pushing to `main` builds and publishes the site with the latest texts from the export, and so does a scheduled run on the 3rd of each month, which also commits the date to `last-updated.txt`.
 
 ## Changing things
 

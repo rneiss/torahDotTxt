@@ -6,10 +6,12 @@ the rows that attach commentaries to verses in these books.
 """
 import csv, hashlib, io, json, sys, tomllib, urllib.request
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 CACHE = ROOT / "cache"
+UPDATED = ROOT / "last-updated.txt"  # date of the last full download, shown in the footer
 INDEX = "https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json"
 BUCKET = "https://storage.googleapis.com/storage/v1/b/sefaria-export/o?prefix=links/links"
 LINKS = "https://storage.googleapis.com/sefaria-export/"
@@ -87,6 +89,7 @@ def fetch_links(books, refresh):
 
 def main():
     refresh = "--refresh" in sys.argv
+    full = refresh or not (CACHE / "books.json").exists()
     download(INDEX, CACHE / "books.json", refresh)
     index = {}
     for e in json.loads((CACHE / "books.json").read_text())["books"]:
@@ -108,6 +111,8 @@ def main():
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(lambda j: download(j[1], j[0], refresh), jobs.items()))
     fetch_links(books, refresh)
+    if full:
+        UPDATED.write_text(f"{datetime.now(timezone.utc):%Y-%m-%d}\n")
     print(f"{len(jobs)} files in {CACHE}")
 
 
