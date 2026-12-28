@@ -53,7 +53,7 @@ body:has(#show-he:checked) .commentary summary { font-size: 1.05rem; }
 /* Side by side when both languages show and there is room; otherwise stacked.
    Hebrew is on the left and English on the right; a comment in one language uses the full width. */
 @media (min-width: 45rem) {
-  body:has(#show-both:checked) { max-width: 68rem; }
+  body:has(#show-both:checked), body:not(:has(.toggle)) { max-width: 68rem; }  /* and pages with no language switch */
   body:has(#show-both:checked) .both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
   .both > p.he { grid-area: 1 / 1; }
   .both > p.en { grid-area: 1 / 2; }
