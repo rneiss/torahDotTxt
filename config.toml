@@ -1,0 +1,8 @@
+# Every text is pinned to a named Sefaria version. fetch.py fails if a version
+# disappears; build.py fails if its license is not in allowed_licenses.
+site_title = "Torah.txt"
+tagline = "Jewish texts, plain and simple. The rest is commentary (and it's collapsed by default.)"
+allowed_licenses = ["Public Domain", "CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC"]
+
+# In order. Each book is described in books/<name>.toml.
+books = ["genesis", "exodus", "leviticus", "numbers", "deuteronomy"]

@@ -1,0 +1,71 @@
+:root { color-scheme: light dark; --line: light-dark(#d8d4cc, #444); --muted: light-dark(#666, #aaa); }
+/* Keeps linked and focused items out from under the sticky language toggle. */
+html { scroll-padding-top: 3.5rem; }
+body { max-width: 44rem; margin: 0 auto; padding: 1rem; font: 1.05rem/1.6 Georgia, serif; overflow-wrap: break-word; }
+[dir="rtl"] { font-family: "SBL Hebrew", "Ezra SIL", "Taamey Frank CLM", "Noto Serif Hebrew", "Times New Roman", serif; }
+p.he { font-size: 1.3em; line-height: 1.8; }
+p { margin: .4rem 0; }
+/* Firefox gives li "text-align: match-parent", which would pin Hebrew inside it to the left. */
+li { text-align: start; }
+
+/* Titles: English on the left, Hebrew on the right. */
+h1 .t-en, h1:has(> [lang="he"]:not(.t-he)) { display: flex; justify-content: space-between; gap: 1rem; }
+nav { display: flex; justify-content: space-between; gap: 1rem; margin: 1rem 0; }
+.tagline { font-size: 1.2rem; font-style: italic; color: var(--muted); }
+/* Verses are a list, but the number is a counter inside a link so it stays clickable. */
+.verses { list-style: none; margin: 0; padding: 0; counter-reset: verse; }
+.verses > li { counter-increment: verse; border-top: 1px solid var(--line); padding: 1rem 0; }
+.verses h2 { font-size: .9rem; margin: 0; }
+/* The / "" hides the visible number from screen readers, which get "Verse 3" from the hidden text. */
+.verses h2 a::after { content: counter(verse); content: counter(verse) / ""; }
+body:has(#show-he:checked) .verses h2 { font-size: 1.1rem; }
+body:has(#show-he:checked) .verses h2 a::after { content: counter(verse, hebrew); content: counter(verse, hebrew) / ""; }
+.verses h2 a { color: var(--muted); text-decoration: none; }
+.verses > li:target h2 a { font-weight: bold; text-decoration: underline; }
+summary { cursor: pointer; padding: .25rem 0; font-family: system-ui, sans-serif; font-size: .9rem; }
+.commentary > summary { color: var(--muted); }
+.commentary > details { margin-inline-start: 1rem; border-inline-start: 2px solid var(--line); padding-inline-start: .8rem; }
+.comment + .comment { border-top: 1px dotted var(--line); margin-top: .8rem; padding-top: .4rem; }
+.notes { font-size: .9em; }
+.notes ul { list-style: none; padding: 0; }
+.chapters { display: flex; flex-wrap: wrap; gap: .5rem 1rem; list-style: none; padding: 0; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+.commentary h3 { margin: .8rem 0 .2rem; font: 600 .75rem system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+summary small { color: var(--muted); }
+
+/* Language toggle. Each single-language mode drops whatever lacks that language.
+   build.py marks those parts with .he-only and .en-only. */
+.toggle { position: sticky; top: 0; z-index: 1; display: flex; gap: 1rem; margin: 0; padding: .5rem 0; border: 0; background: Canvas; font: .9rem system-ui, sans-serif; }
+.toggle legend { float: left; padding: 0; color: var(--muted); }
+.n-he, .n-en, .t-he { display: none; }
+body:has(#show-en:checked) :is(p.he, .notes-he, .he-only, .n-all, summary small) { display: none; }
+body:has(#show-he:checked) :is(p.en, .notes-en, .en-only, .n-all, summary small) { display: none; }
+body:has(#show-en:checked) .n-en, body:has(#show-he:checked) .n-he { display: inline; }
+
+/* Hebrew mode also switches the interface, except the toggle, which stays put. */
+body:has(#show-he:checked) .t-en { display: none; }
+body:has(#show-he:checked) .t-he { display: inline; }
+body:has(#show-he:checked) :is(main, footer) { direction: rtl; }
+body:has(#show-he:checked) .commentary summary { font-size: 1.05rem; }
+.toggle { direction: ltr; }
+
+/* Side by side when both languages show and there is room; otherwise stacked. */
+@media (min-width: 45rem) {
+  body:has(#show-both:checked) { max-width: 68rem; }
+  body:has(#show-both:checked) .both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+  .both > p.en { grid-area: 1 / 1; }
+  .both > p.he { grid-area: 1 / 2; }
+  .pair:not(.both) > p { max-width: 44rem; }
+  .pair:not(.both) > p.he { margin-inline-end: auto; }
+}
+
+/* Copying: skip collapsed blocks (Firefox copies their hidden line breaks), headings and footnote letters. */
+.vh, details:not([open]), .verses h2, .verses h3, .footnote-marker { -webkit-user-select: none; user-select: none; }
+
+/* For screen readers and keyboards. */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: .5rem; z-index: 2; padding: .25rem .5rem; background: Canvas; }
+.verses:focus { outline: none; }
+.footnote-marker a { text-decoration: none; }

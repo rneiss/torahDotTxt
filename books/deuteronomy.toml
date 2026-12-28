@@ -1,0 +1,497 @@
+title = "Deuteronomy"
+he_title = "דברים"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Onkelos"
+lang = "arc"
+title = "Onkelos Deuteronomy"
+group = "Targum"
+he = "Sifsei Chachomim Chumash, Metsudah Publications, 2009"
+en = "Metsudah Chumash, Metsudah Publications, 2009 [with Onkelos translation]"
+
+[[commentaries]]
+name = "Targum Jonathan"
+lang = "arc"
+title = "Targum Jonathan on Deuteronomy"
+group = "Targum"
+he = "Targum Jonathan on Deuteronomy"
+en = "The Targum of Jonathan ben Uzziel, trans. J. W. Etheridge, London, 1862"
+
+[[commentaries]]
+name = "Tafsir Rasag"
+lang = "jrb"
+title = "Tafsir Rasag"
+group = "Targum"
+nodes = ["Deuteronomy"]
+he = "Tafsir al-Torah bi-al-Arabiya, Paris, 1893"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Targum Jerusalem"
+lang = "arc"
+title = "Targum Jerusalem"
+group = "Targum"
+nodes = ["Deuteronomy"]
+he = "Targum Jerusalem on Torah"
+en = ["Targum Jerusalem, trans. J. W. Etheridge, London, 1862", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on Deuteronomy"
+group = "Rishonim"
+he = "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934"
+en = "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934"
+
+[[commentaries]]
+name = "Rabbeinu Chananel"
+title = "Rabbeinu Chananel on Deuteronomy"
+group = "Rishonim"
+he = "Migdal Chananel, Berlin, 1876"
+en = "Eliyahu Munk, HaChut Hameshulash"
+
+[[commentaries]]
+name = "Rashbam"
+title = "Rashbam on Deuteronomy"
+group = "Rishonim"
+he = "Rashbam on Deuteronomy -- Daat"
+en = "Eliyahu Munk, HaChut Hameshulash"
+
+[[commentaries]]
+name = "Ibn Ezra"
+title = "Ibn Ezra on Deuteronomy"
+group = "Rishonim"
+he = "On Your Way"
+en = "Ibn Ezra's commentary on the Pentateuch, tran. and annot. by H. Norman Strickman and Arthur M. Silver. Menorah Pub., 1988-2004"
+
+[[commentaries]]
+name = "Ramban"
+title = "Ramban on Deuteronomy"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = "Commentary on the Torah by Ramban Nachmanides. Translated and annotated by Charles B. Chavel. New York, Shilo Pub. House, 1971-1976"
+
+[[commentaries]]
+name = "Da'at Zekenim"
+title = "Da'at Zekenim on Deuteronomy"
+group = "Rishonim"
+he = "daat zekenim"
+en = "Daat Zekenim translated by Rb. Eliyahu Munk"
+
+[[commentaries]]
+name = "Sforno"
+title = "Sforno on Deuteronomy"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = "Eliyahu Munk, HaChut Hameshulash"
+
+[[commentaries]]
+name = "Abarbanel"
+title = "Abarbanel on Torah"
+group = "Rishonim"
+nodes = ["Deuteronomy"]
+he = "Torah Commentary of Yitzchak Abarbanel, Warsaw 1862"
+en = ["Sefaria Community Translation", "Yalkut, Sifsei Chachomim Chumash, Metsudah Publications, 2009"]
+
+[[commentaries]]
+name = "Bartenura"
+title = "Bartenura on Torah"
+group = "Rishonim"
+nodes = ["Deuteronomy"]
+he = "Rabotenu Ba'ale ha-Tosafot, Warsaw, 1876"
+
+[[commentaries]]
+name = "Bekhor Shor"
+title = "Bekhor Shor"
+group = "Rishonim"
+nodes = ["Deuteronomy"]
+he = "Bekhor Shor, Breslau, 1914"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Chizkuni"
+title = "Chizkuni"
+group = "Rishonim"
+nodes = ["Deuteronomy"]
+he = "Chizkuni"
+en = ["Chizkuni, translated and annotated by Eliyahu Munk", "Sefaria Community Translation", "Yalkut, Sifsei Chachomim Chumash, Metsudah Publications, 2009"]
+
+[[commentaries]]
+name = "Hadar Zekenim"
+title = "Hadar Zekenim on Torah"
+group = "Rishonim"
+nodes = ["Deuteronomy"]
+he = "Livorno, 1840"
+
+[[commentaries]]
+name = "Kitzur Ba'al HaTurim"
+title = "Kitzur Ba'al HaTurim on Deuteronomy"
+group = "Rishonim"
+he = "On Your Way"
+en = ["Sefaria Community Translation", "Rabbi Mike Feuer, Jerusalem Anthology", "Yalkut, Sifsei Chachomim Chumash, Metsudah Publications, 2009"]
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on Torah"
+group = "Rishonim"
+nodes = ["Deuteronomy"]
+he = "Minchat Shai on Torah"
+
+[[commentaries]]
+name = "Rabbeinu Bahya"
+title = "Rabbeinu Bahya"
+group = "Rishonim"
+nodes = ["Devarim"]
+he = "Midrash Rabbeinu Bachya [ben Asher]. Warsaw, 1878"
+en = ["Torah Commentary by Rabbi Bachya ben Asher, trans. Eliyahu Munk, 1998.", "Sefaria Community Translation", "Yalkut, Sifsei Chachomim Chumash, Metsudah Publications, 2009"]
+
+[[commentaries]]
+name = "Ralbag"
+title = "Ralbag on Torah"
+group = "Rishonim"
+nodes = ["Deuteronomy"]
+he = "Ralbag on Torah, Venice, 1547"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Ralbag Beur HaMilot"
+title = "Ralbag Beur HaMilot on Torah"
+group = "Rishonim"
+nodes = ["Deuteronomy"]
+he = "Ralbag on Torah, Venice, 1547"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Recanati"
+title = "Recanati on the Torah"
+group = "Rishonim"
+placement = "links"
+he = "Recanati on the Torah"
+
+[[commentaries]]
+name = "Riva"
+title = "Riva on Torah"
+group = "Rishonim"
+nodes = ["Deuteronomy"]
+he = "Rabotenu Ba'ale ha-Tosafot, Warsaw, 1876"
+
+[[commentaries]]
+name = "Rosh"
+title = "Rosh on Torah"
+group = "Rishonim"
+nodes = ["Deuteronomy"]
+he = "Hadar Zekenim, Livorno, 1840"
+
+[[commentaries]]
+name = "Saadia Gaon"
+title = "Saadia Gaon on Deuteronomy"
+group = "Rishonim"
+en = "Eliyahu Munk, HaChut Hameshulash"
+
+[[commentaries]]
+name = "Toledot Yitzchak"
+title = "Toledot Yitzchak on Torah"
+group = "Rishonim"
+nodes = ["Deuteronomy"]
+he = "Toledot Yitzchak, Warsaw 1877"
+
+[[commentaries]]
+name = "Tur HaArokh"
+title = "Tur HaArokh"
+group = "Rishonim"
+nodes = ["Deuteronomy"]
+he = "Perush al ha-Torah, Hanover, 1838"
+en = "Tur on the Torah, trans. Eliyahu Munk"
+
+[[commentaries]]
+name = "Tzror HaMor"
+title = "Tzror HaMor on Torah"
+group = "Rishonim"
+nodes = ["Deuteronomy"]
+he = "Tzror HaMor on Torah - with citations"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Siftei Chakhamim"
+title = "Siftei Chakhamim"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Sifsei Chachomim Chumash, Metsudah Publications, 2009"
+en = "Sifsei Chachomim Chumash, Metsudah Publications, 2009"
+
+[[commentaries]]
+name = "Kli Yakar"
+title = "Kli Yakar on Deuteronomy"
+group = "Acharonim"
+he = "Sefaria Vocalized Edition"
+en = "Sefaria Kli Yakar, 2026 *"
+
+[[commentaries]]
+name = "Or HaChaim"
+title = "Or HaChaim on Deuteronomy"
+group = "Acharonim"
+he = "Sefaria Vocalized Edition"
+en = "Or Hachayim, trans. Eliyahu Munk"
+
+[[commentaries]]
+name = "Aderet Eliyahu"
+title = "Aderet Eliyahu"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Aderet Eliyahu, Halberstadt, 1860"
+en = "Yalkut, Sifsei Chachomim Chumash, Metsudah Publications, 2009"
+
+[[commentaries]]
+name = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+title = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+group = "Acharonim"
+placement = "links"
+he = "Aderet Eliyahu, Livorno 1864"
+
+[[commentaries]]
+name = "Alshekh"
+title = "Alshekh on Torah"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Torat Moshe, Warsaw, 1875"
+en = ["Sefaria Community Translation", "Yalkut, Sifsei Chachomim Chumash, Metsudah Publications, 2009"]
+
+[[commentaries]]
+name = "Avi Ezer"
+title = "Avi Ezer"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Avi Ezer"
+
+[[commentaries]]
+name = "Ba'alei Brit Avram"
+title = "Ba'alei Brit Avram"
+group = "Acharonim"
+placement = "links"
+he = "Vilna, 1873 disambiguated"
+
+[[commentaries]]
+name = "Chanukat HaTorah"
+title = "Chanukat HaTorah"
+group = "Acharonim"
+placement = "links"
+he = "Piotrków, 1900"
+
+[[commentaries]]
+name = "Chatam Sofer"
+title = "Chatam Sofer on Torah"
+group = "Acharonim"
+placement = "links"
+he = "Chatam Sofer on Torah, Bratislava, 1879-1893"
+
+[[commentaries]]
+name = "Divrei David on Rashi"
+title = "Divrei David on Rashi"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Warsaw, 1882"
+
+[[commentaries]]
+name = "Em LaMikra"
+title = "Em LaMikra"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Livorno, 1862-1863"
+
+[[commentaries]]
+name = "Gur Aryeh"
+title = "Gur Aryeh on Devarim"
+group = "Acharonim"
+he = "Gur Aryeh, Machon Yerushalyim, 1989-1995"
+en = ["Sefaria Community Translation", "Yalkut, Sifsei Chachomim Chumash, Metsudah Publications, 2009"]
+
+[[commentaries]]
+name = "HaKtav VeHaKabalah"
+title = "HaKtav VeHaKabalah"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "HaKtav VeHaKabbalah, Frankfurt 1880"
+en = ["Sefaria Community Translation", "Yalkut, Sifsei Chachomim Chumash, Metsudah Publications, 2009"]
+
+[[commentaries]]
+name = "Haamek Davar"
+title = "Haamek Davar on Deuteronomy"
+group = "Acharonim"
+he = "Sefer Torat Elohim, Vilna 1879"
+en = ["Sefaria Community Translation", "Yalkut, Sifsei Chachomim Chumash, Metsudah Publications, 2009"]
+
+[[commentaries]]
+name = "Harchev Davar"
+title = "Harchev Davar on Deuteronomy"
+group = "Acharonim"
+he = "Sefer Torat Elohim, Vilna 1879"
+
+[[commentaries]]
+name = "Levush HaOrah"
+title = "Levush HaOrah"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Wrocław, 1860"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on Deuteronomy"
+group = "Acharonim"
+he = "Mikraei Kodesh, Vilna, 1891"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Maskil LeDavid"
+title = "Maskil LeDavid"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Venice, 1760"
+
+[[commentaries]]
+name = "Megalleh Amukkot"
+title = "Megalleh Amukkot on Torah"
+group = "Acharonim"
+placement = "links"
+he = "Lublin, 1884"
+
+[[commentaries]]
+name = "Meshekh Chokhmah"
+title = "Meshekh Chokhmah"
+group = "Acharonim"
+placement = "links"
+he = "Riga, 1927"
+
+[[commentaries]]
+name = "Minei Targuma"
+title = "Minei Targuma on Torah"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Vilna, 1836"
+
+[[commentaries]]
+name = "Mizrachi"
+title = "Mizrachi"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Four commentaries on Rashi. Warsaw, 1862"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Nachal Kedumim"
+title = "Nachal Kedumim on Torah"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Nachal Kedumim, Warsaw, 1889"
+
+[[commentaries]]
+name = "Nachalat Ya'akov"
+title = "Nachalat Ya'akov"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Lamberg, 1887"
+
+[[commentaries]]
+name = "Netinah LaGer"
+title = "Netinah LaGer"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Vilna, 1876"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Ohev Ger"
+title = "Ohev Ger"
+group = "Acharonim"
+placement = "links"
+he = "Ohev Ger, Philoxenus sive de Onkelosi, Vienna, 1830"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Penei David"
+title = "Penei David"
+group = "Acharonim"
+placement = "links"
+he = "Penei David -- Torat Emet"
+
+[[commentaries]]
+name = "Rav Hirsch"
+title = "Rav Hirsch on Torah"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+en = ["The Pentateuch, rendered into English by Isaac Levy. Gateshead; Judaica Press, 1989", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Reggio"
+title = "Reggio on Torah"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Vienna, 1821"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Shadal"
+title = "Shadal on Deuteronomy"
+group = "Acharonim"
+he = "Shadal first edition, Padua 1871"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Siftei Kohen"
+title = "Siftei Kohen on Torah"
+group = "Acharonim"
+placement = "links"
+he = "Warsaw, 1883"
+
+[[commentaries]]
+name = "Tevat Gome"
+title = "Tevat Gome"
+group = "Acharonim"
+placement = "links"
+he = "Tevat Gome, Frankfurt an der Oder, 1782"
+
+[[commentaries]]
+name = "Torah Temimah"
+title = "Torah Temimah on Torah"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Torah Temimah, Vilna, 1904"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Tze'enah Ure'enah"
+title = "Tze'enah Ure'enah"
+group = "Acharonim"
+placement = "links"
+en = "A Critical Translation into English; Edited and translated by Morris M. Faierstein. De Gruyter, 2017"
+
+[[commentaries]]
+name = "Yeriot Shlomo"
+title = "Yeriot Shlomo on Torah"
+group = "Acharonim"
+nodes = ["Deuteronomy"]
+he = "Yeriot Shelomo, Prague 1609"
+
+[[commentaries]]
+name = "Birkat Asher"
+title = "Birkat Asher on Torah"
+group = "Modern"
+nodes = ["Deuteronomy"]
+he = "Birkat Asher, Asher Vasertil, Jerusalem 2010-2012"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Chibbah Yeteirah"
+title = "Chibbah Yeteirah on Torah"
+group = "Modern"
+nodes = ["Deuteronomy"]
+he = "Responsa Benei Banim, Jerusalem 1981-2005"
+
+[[commentaries]]
+name = "The Torah; A Women's Commentary"
+title = "The Torah; A Women's Commentary"
+group = "Modern"
+nodes = ["Deuteronomy"]
+en = "CCAR Press and Women of Reform Judaism, 2008"
