@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 9 3 * *"  # the 3rd of each month, after Sefaria refreshes its export
 
 permissions:
   contents: read
@@ -23,12 +25,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      # The Sefaria downloads are slow, so keep them between runs.
-      - uses: actions/cache@v6
-        with:
-          path: cache
-          key: sefaria-${{ hashFiles('config.toml', 'books/*.toml', 'fetch.py') }}
-          restore-keys: sefaria-
+      # Always a fresh download from the Sefaria export; the texts are never stored in the repo.
       - run: python fetch.py
       - run: python build.py
       - uses: actions/upload-pages-artifact@v5
