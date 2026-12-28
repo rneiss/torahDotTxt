@@ -69,7 +69,12 @@ body:has(#show-he:checked) .commentary summary { font-size: 1.05rem; }
 .verses:focus { outline: none; }
 .footnote-marker a { text-decoration: none; }
 
-/* Home page: Torah, Prophets and Writings */
-.section { margin: 1rem 0; }
+/* Home page: the sections of Tanakh and Talmud */
+main > .site { font-size: 1.4rem; margin-top: 2rem; }
+.section { margin: .5rem 0; }
 .section > summary { color: inherit; }
-.section h2 { display: inline; font-size: 1.3rem; }
+.section h3 { display: inline; font-size: 1.15rem; }
+main > h2 { font-size: 1.1rem; margin: 1.5rem 0 .3rem; }
+
+/* Diagrams are black lines, so they need a light background in dark mode too. */
+img { max-width: 100%; height: auto; background: #fff; vertical-align: middle; }

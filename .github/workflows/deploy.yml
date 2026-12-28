@@ -15,10 +15,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: torahDotTxt
     permissions:
       contents: write  # to commit last-updated.txt
     steps:
+      # The two repos sit side by side: this one has the scripts and Tanakh, the other the Talmud's book list for the home page.
       - uses: actions/checkout@v7
+        with:
+          path: torahDotTxt
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/talmudDotTxt
+          path: talmudDotTxt
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
@@ -36,7 +47,7 @@ jobs:
           git diff --cached --quiet || { git commit -m "Update texts from the Sefaria export"; git push; }
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: torahDotTxt/dist
 
   deploy:
     needs: build

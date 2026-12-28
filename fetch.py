@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """Download the pinned Sefaria export files into cache/. Use --refresh to re-download.
 
+Run it from the folder of the site to work on: this one, or one such as talmudDotTxt
+that has only a config.toml and books/ and borrows the scripts from here.
+
 The first run also streams Sefaria's links export (about 700 MB) and keeps only
 the rows that attach commentaries to verses in these books.
 """
-import csv, hashlib, io, json, sys, tomllib, urllib.request
+import csv, hashlib, io, json, re, sys, tomllib, urllib.error, urllib.request
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).parent
-CACHE = ROOT / "cache"
-UPDATED = ROOT / "last-updated.txt"  # date of the last full download, shown in the footer
+CODE = Path(__file__).resolve().parent
+SITE = Path.cwd()
+CACHE = SITE / "cache"
+UPDATED = SITE / "last-updated.txt"  # date of the last full download, shown in the footer
 INDEX = "https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json"
 BUCKET = "https://storage.googleapis.com/storage/v1/b/sefaria-export/o?prefix=links/links"
 LINKS = "https://storage.googleapis.com/sefaria-export/"
+IMAGE = re.compile(r"https://textimages\.sefaria\.org/[^\"\\\s<>]+")
 
 
 def versions(text, lang):
@@ -32,10 +37,25 @@ def links_path(slug):
     return CACHE / "links" / f"{slug}.json"
 
 
-def load_config():
-    """config.toml names the books in order; each has its own file in books/."""
-    config = tomllib.loads((ROOT / "config.toml").read_text())
-    config["books"] = [{"slug": slug, **tomllib.loads((ROOT / "books" / f"{slug}.toml").read_text())}
+def image_path(url):
+    """Pictures that a text loads from Sefaria's server; build.py puts them inside the page."""
+    return CACHE / "images" / hashlib.sha1(url.encode()).hexdigest()[:16]
+
+
+def schema_path(slug):
+    """Sefaria's description of a tractate, which says where its chapters begin and end."""
+    return CACHE / "schemas" / f"{slug}.json"
+
+
+def load_config(folder=SITE):
+    """config.toml names the books in order; each has its own file in books/.
+    What a site does not set itself comes from the config.toml beside this script."""
+    if not (folder / "config.toml").exists():
+        sys.exit(f"No config.toml in {folder}. Run this from a site's folder.")
+    shared = tomllib.loads((CODE / "config.toml").read_text())
+    config = {key: shared[key] for key in ("site_title", "tagline", "allowed_licenses")}
+    config |= tomllib.loads((folder / "config.toml").read_text())
+    config["books"] = [{"slug": slug, **tomllib.loads((folder / "books" / f"{slug}.toml").read_text())}
                        for slug in config["books"]]
     return config
 
@@ -48,6 +68,21 @@ def download(url, path, refresh):
         data = r.read()
     json.loads(data)  # never cache a truncated or error response
     path.write_bytes(data)
+
+
+def download_image(url):
+    if image_path(url).exists():
+        return
+    try:
+        with urllib.request.urlopen(url.replace(" ", "%20"), timeout=60) as r:
+            data = r.read()
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+        print(f"  picture is gone from Sefaria's server: {url}")  # the text is shown without it
+        return
+    image_path(url).parent.mkdir(parents=True, exist_ok=True)
+    image_path(url).write_bytes(data)
 
 
 def matches(pattern, title):
@@ -94,7 +129,8 @@ def main():
     index = {}
     for e in json.loads((CACHE / "books.json").read_text())["books"]:
         index.setdefault((e["title"], e["language"]), []).append(e)
-    books = load_config()["books"]
+    config = load_config()
+    books = config["books"]
     jobs, problems = {}, []
     for book in books:
         for text in [book, *book["commentaries"]]:
@@ -111,7 +147,11 @@ def main():
         sys.exit("Cannot resolve versions:\n  " + "\n  ".join(problems))
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(lambda j: download(j[1], j[0], refresh), jobs.items()))
-    fetch_links(books, refresh)
+        if config.get("numbering") == "daf":
+            list(pool.map(lambda b: download(LINKS + "schemas/" + b["title"].replace(" ", "_") + ".json", schema_path(b["slug"]), refresh), books))
+        list(pool.map(download_image, {url for path in jobs for url in IMAGE.findall(path.read_text())}))
+    if any(c.get("placement") == "links" for b in books for c in b["commentaries"]):
+        fetch_links(books, refresh)
     if full:
         UPDATED.write_text(f"{datetime.now(timezone.utc):%Y-%m-%d}\n")
     print(f"{len(jobs)} files in {CACHE}")

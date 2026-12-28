@@ -1,9 +1,16 @@
+# site_title, tagline and allowed_licenses also apply to talmudDotTxt, which borrows
+# this folder's scripts, styles, About page and pictures.
+#
 # Every text is pinned to a named Sefaria version. fetch.py fails if a version
 # disappears; build.py fails if its license is not in allowed_licenses.
 site_title = "Torah.txt"
 tagline = "Jewish texts, plain and simple. The rest is commentary (and it's collapsed by default.)"
+name = "Tanakh"
+he_name = "תנ״ך"
 site_url = "https://rneiss.github.io/torahDotTxt/"  # link previews need the full address of the image
 allowed_licenses = ["Public Domain", "CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC"]
+
+companion = "../talmudDotTxt"  # also listed on the home page
 
 # In order. Each book is described in books/<name>.toml.
 books = [
