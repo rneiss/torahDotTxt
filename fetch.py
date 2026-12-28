@@ -55,7 +55,7 @@ def load_config(folder=SITE):
     shared = tomllib.loads((CODE / "config.toml").read_text())
     config = {key: shared[key] for key in ("site_title", "tagline", "allowed_licenses")}
     config |= tomllib.loads((folder / "config.toml").read_text())
-    config["books"] = [{"slug": slug, **tomllib.loads((folder / "books" / f"{slug}.toml").read_text())}
+    config["books"] = [{"slug": slug, "numbering": config.get("numbering", "verse"), **tomllib.loads((folder / "books" / f"{slug}.toml").read_text())}
                        for slug in config["books"]]
     return config
 
@@ -131,8 +131,11 @@ def main():
         index.setdefault((e["title"], e["language"]), []).append(e)
     config = load_config()
     books = config["books"]
+    cited = []
+    if config.get("link_citations"):  # the companion's verses, to tell which cited ones exist
+        cited = [{"title": b["title"], "he": b["he"], "commentaries": []} for b in load_config((SITE / config["companion"]).resolve())["books"]]
     jobs, problems = {}, []
-    for book in books:
+    for book in books + cited:
         for text in [book, *book["commentaries"]]:
             for lang, language in (("en", "English"), ("he", "Hebrew")):
                 for pin in versions(text, lang):
@@ -147,8 +150,8 @@ def main():
         sys.exit("Cannot resolve versions:\n  " + "\n  ".join(problems))
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(lambda j: download(j[1], j[0], refresh), jobs.items()))
-        if config.get("numbering") == "daf":
-            list(pool.map(lambda b: download(LINKS + "schemas/" + b["title"].replace(" ", "_") + ".json", schema_path(b["slug"]), refresh), books))
+        list(pool.map(lambda b: download(LINKS + "schemas/" + b["title"].replace(" ", "_") + ".json", schema_path(b["slug"]), refresh),
+                      [b for b in books if b["numbering"] == "daf"]))
         list(pool.map(download_image, {url for path in jobs for url in IMAGE.findall(path.read_text())}))
     if any(c.get("placement") == "links" for b in books for c in b["commentaries"]):
         fetch_links(books, refresh)

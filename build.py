@@ -8,6 +8,7 @@ from bisect import bisect_left
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date
+from functools import cache
 from html import escape
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
@@ -19,31 +20,32 @@ CONFIG = load_config()
 KEEP = {"b", "strong", "i", "em", "big", "small", "sup", "sub", "br", "span", "u"}
 dropped = Counter()
 unlinked = Counter()  # cross-references to books this site does not have
-VERSES = {}  # book title -> (slug, {(chapter, verse)}), filled in by share_verses()
+VERSES = {}  # book title -> (slug, {(chapter, verse)}, numbering), filled in by share_verses()
 
 
-DAF = CONFIG.get("numbering") == "daf"
-# What this site calls its pages and the numbered parts of a page.
-WORDS = ({"page": "", "he_page": "", "pages": "Pages", "he_pages": "דפים", "all": "כל הדפים", "part": "Passage", "he_part": "קטע"} if DAF else
-         {"page": "Chapter ", "he_page": "פרק ", "pages": "Chapters", "he_pages": "פרקים", "all": "כל הפרקים", "part": "Verse", "he_part": "פסוק"})
+# What the pages of a book and the numbered parts of a page are called, by the book's `numbering`.
+CHAPTERS = {"page": "Chapter ", "he_page": "פרק ", "pages": "Chapters", "he_pages": "פרקים", "all": "כל הפרקים"}
+WORDS = {"verse": {**CHAPTERS, "part": "Verse", "he_part": "פסוק"},
+         "mishnah": {**CHAPTERS, "part": "Mishnah", "he_part": "משנה"},
+         "daf": {"page": "", "he_page": "", "pages": "Pages", "he_pages": "דפים", "all": "כל הדפים", "part": "Passage", "he_part": "קטע"}}
 
 
-def unit(n):
+def unit(n, numbering):
     """A page's number as shown and used in its address. Sefaria counts sides of a daf from 1a, so the third is 2a."""
-    return f"{(n + 1) // 2}{'ba'[n % 2]}" if DAF else str(n)
+    return f"{(n + 1) // 2}{'ba'[n % 2]}" if numbering == "daf" else str(n)
 
 
-def he_unit(n):
-    if not DAF:
+def he_unit(n, numbering):
+    if numbering != "daf":
         return numeral(n)
     daf = numeral((n + 1) // 2)
     return (daf + "׳" if len(daf) == 1 else f"{daf[:-1]}״{daf[-1]}") + (" א" if n % 2 else " ב")
 
 
-def unit_index(text):
-    """The reverse of unit(); 0 if the text is not a page of this site."""
-    match = re.fullmatch(r"(\d+)([ab])" if DAF else r"(\d+)", text)
-    return 0 if not match else int(match[1]) * 2 - (match[2] == "a") if DAF else int(match[1])
+def unit_index(text, numbering):
+    """The reverse of unit(); 0 if the text is not such a page."""
+    match = re.fullmatch(r"(\d+)([ab])" if numbering == "daf" else r"(\d+)", text)
+    return 0 if not match else int(match[1]) * 2 - (match[2] == "a") if numbering == "daf" else int(match[1])
 
 
 def companion():
@@ -60,24 +62,32 @@ def companion():
 
 OTHER = companion()
 # Verses cited in the English of this site link to the companion.
-ELSEWHERE = {b["title"]: OTHER["site_url"] + b["slug"] for b in OTHER["books"]} if OTHER and CONFIG.get("link_citations") else {}
+ELSEWHERE = {b["title"]: b for b in OTHER["books"]} if OTHER and CONFIG.get("link_citations") else {}
 # "I Kings 7:26" also appears with a non-breaking space or as "i Kings".
 CITATION = re.compile(r"\b(%s)[ \xa0](\d+):(\d+)" % "|".join(
     re.sub(r"^(I+)\\ ", lambda m: f"(?:{m[1]}|{m[1].lower()})[ \xa0]", re.escape(t)) for t in sorted(ELSEWHERE, key=len, reverse=True))) if ELSEWHERE else None
 
 
+@cache
+def cited_verses(title):
+    book = ELSEWHERE[title]
+    return set(load(book, {"title": title, "he": book["he"]}, CONFIG["allowed_licenses"])["he"])
+
+
 def cite(match):
-    """Link a verse cited in the English to the companion site."""
+    """Link a verse cited in the English to the companion site, unless the citation is a mistake."""
     title = re.sub(r"^i+(?= )", lambda m: m[0].upper(), match[1].replace("\xa0", " "))
-    return f'<a href="{ELSEWHERE[title]}/{match[2]}/index.html#v{match[3]}">{match[0]}</a>'
+    if (int(match[2]), int(match[3])) not in cited_verses(title):
+        return match[0]
+    return f'<a href="{OTHER["site_url"]}{ELSEWHERE[title]["slug"]}/{match[2]}/index.html#v{match[3]}">{match[0]}</a>'
 
 
 def local_link(href):
     """Turn a Sefaria ref such as Genesis.31.28 or Genesis.45.4-5 into a link within this site."""
     ref = re.fullmatch(r"(?:https?://(?:www\.)?sefaria\.org)?/?([^./?]+)\.(\d+[ab]?)(?:[.:](\d+))?(?:-[\d.:]+)?(?:\?.*)?", href)
     title = ref and unquote(ref[1]).replace("_", " ")
-    slug, verses = VERSES.get(title, ("", ()))
-    if not ref or (unit_index(ref[2]), int(ref[3] or 1)) not in verses:
+    slug, verses, numbering = VERSES.get(title, ("", (), ""))
+    if not ref or (unit_index(ref[2], numbering), int(ref[3] or 1)) not in verses:
         unlinked[title or href or "(no target)"] += 1
         return None
     return f"../../{slug}/{ref[2]}/index.html" + (f"#v{ref[3]}" if ref[3] else "")
@@ -274,6 +284,8 @@ def load(book, text, allowed, links=()):
         merged = loaded[lang] = {}
         for pin in versions(text, lang):
             data = json.loads(cache_path(text["title"], lang, pin).read_text())
+            if data.get("license") == "PD":
+                data["license"] = "Public Domain"
             if data.get("license") in (None, "", "unknown"):  # a book file may supply what the export lacks
                 data["license"] = text.get(f"license_{lang}", data.get("license"))
             if data.get("license") not in allowed:
@@ -405,6 +417,8 @@ def credits(texts):
 SECTIONS = {"Torah": "תורה", "Prophets": "נביאים", "Writings": "כתובים",
             "Seder Zeraim": "סדר זרעים", "Seder Moed": "סדר מועד", "Seder Nashim": "סדר נשים",
             "Seder Nezikin": "סדר נזיקין", "Seder Kodashim": "סדר קדשים", "Seder Tahorot": "סדר טהרות"}  # headings on the home page
+# The home page's main headings, in order. A book belongs to its site's, unless its file has a `collection`.
+COLLECTIONS = {"Tanakh": "תנ״ך", "Mishnah": "משנה", "Talmud": "תלמוד"}
 GROUPS = {"Targum": "תרגום", "Rishonim": "ראשונים", "Acharonim": "אחרונים", "Modern": "מודרניים"}
 
 
@@ -456,11 +470,12 @@ def commentator(name, he_name, he, en, verse, tongue):
 
 
 def build_book(book, site, allowed):
+    numbering, words = book["numbering"], WORDS[book["numbering"]]
     links = json.loads(links_path(book["slug"]).read_text()) if links_path(book["slug"]).exists() else []
     base = load(book, book, allowed)
     texts = [(c, load(book, c, allowed, links)) for c in book["commentaries"]]
     # The Talmud's chapter endings (hadran) have no English; anything else must match.
-    if base["he"].keys() != base["en"].keys() and not (DAF and base["en"].keys() < base["he"].keys()):
+    if base["he"].keys() != base["en"].keys() and not (numbering == "daf" and base["en"].keys() < base["he"].keys()):
         sys.exit(f"{book['title']}: Hebrew and English verses differ")
     he_names = {c["name"]: hebrew_name(c, t, book) for c, t in texts}
     verses = {}
@@ -473,14 +488,14 @@ def build_book(book, site, allowed):
     pages, sizes = sorted(verses), []
     for at_page, n in enumerate(pages):
         before, after = pages[at_page - 1] if at_page else 0, pages[at_page + 1] if at_page + 1 < len(pages) else 0
-        nav = [f'<a href="../{unit(before)}/index.html" rel="prev">{label(f"← {WORDS['page']}{unit(before)}", f"→ {WORDS['he_page']}{he_unit(before)}")}</a>' if before else "<span></span>",
-               '<a href="../index.html">' + label(f"All {WORDS['pages'].lower()}", WORDS["all"]) + "</a>",
-               f'<a href="../{unit(after)}/index.html" rel="next">{label(f"{WORDS['page']}{unit(after)} →", f"{WORDS['he_page']}{he_unit(after)} ←")}</a>' if after else "<span></span>"]
+        nav = [f'<a href="../{unit(before, numbering)}/index.html" rel="prev">{label(f"← {words['page']}{unit(before, numbering)}", f"→ {words['he_page']}{he_unit(before, numbering)}")}</a>' if before else "<span></span>",
+               '<a href="../index.html">' + label(f"All {words['pages'].lower()}", words["all"]) + "</a>",
+               f'<a href="../{unit(after, numbering)}/index.html" rel="next">{label(f"{words['page']}{unit(after, numbering)} →", f"{words['he_page']}{he_unit(after, numbering)} ←")}</a>' if after else "<span></span>"]
         top, bottom = (f'<nav aria-labelledby="nav-{i}"><span class="vh" id="nav-{i}">{label(e, h)}</span>' + " ".join(nav) + "</nav>"
-                       for i, e, h in ((1, WORDS["pages"], WORDS["he_pages"]), (2, f"{WORDS['pages']}, end of page", f"{WORDS['he_pages']}, סוף העמוד")))
-        out = ["<h1>" + label(f'{book["title"]} {unit(n)} <span lang="he" dir="rtl">{book["he_title"]}</span>', f'{book["he_title"]} {he_unit(n)}') + "</h1>", top, TOGGLE, '<ol class="verses" id="verses" role="list" tabindex="-1">']
+                       for i, e, h in ((1, words["pages"], words["he_pages"]), (2, f"{words['pages']}, end of page", f"{words['he_pages']}, סוף העמוד")))
+        out = ["<h1>" + label(f'{book["title"]} {unit(n, numbering)} <span lang="he" dir="rtl">{book["he_title"]}</span>', f'{book["he_title"]} {he_unit(n, numbering)}') + "</h1>", top, TOGGLE, '<ol class="verses" id="verses" role="list" tabindex="-1">']
         if verses[n] != list(range(1, len(verses[n]) + 1)):
-            sys.exit(f"{book['title']} {unit(n)}: verses are not numbered 1, 2, 3...")  # CSS counts them
+            sys.exit(f"{book['title']} {unit(n, numbering)}: verses are not numbered 1, 2, 3...")  # CSS counts them
         for v in verses[n]:
             at, groups, shown, hebrew, english = (n, v), {}, 0, 0, 0
             for text, t in texts:
@@ -496,61 +511,84 @@ def build_book(book, site, allowed):
                 cls = only(any(i[1] for i in items), any(i[2] for i in items))
                 blocks += [f'<h3 class="{cls}">{label(group, GROUPS[group])}</h3>', *(i[0] for i in items)]
             (he,), (en,) = base["he"][at].values(), base["en"].get(at, {"": ""}).values()
-            where = hidden(label(f", {WORDS['part'].lower()} {v}", f", {WORDS['he_part']} {numeral(v)}"))
-            out.append(f'<li id="v{v}">\n<h2><a href="#v{v}">{hidden(label(f"{WORDS['part']} {v}", f"{WORDS['he_part']} {numeral(v)}"))}</a></h2>\n' + passage(he, en, f"v{v}", where=where) + ("" if en else '\n<p class="n-en">(Not translated)</p>'))
+            where = hidden(label(f", {words['part'].lower()} {v}", f", {words['he_part']} {numeral(v)}"))
+            out.append(f'<li id="v{v}">\n<h2><a href="#v{v}">{hidden(label(f"{words['part']} {v}", f"{words['he_part']} {numeral(v)}"))}</a></h2>\n' + passage(he, en, f"v{v}", where=where) + ("" if en else '\n<p class="n-en">(Not translated)</p>'))
             if blocks:
                 out.append(f'<details class="commentary {only(hebrew, english)}"><summary>{label("Commentary", "מפרשים")} {count(shown, hebrew, english)}{where}</summary>\n'
                            + "\n".join(blocks) + "\n</details>")
             out.append("</li>")
         out += ["</ol>", bottom]
-        path = DIST / book["slug"] / unit(n) / "index.html"
+        path = DIST / book["slug"] / unit(n, numbering) / "index.html"
         # Within a chapter, use a bare #v3 so the page (and the language toggle) is not reloaded.
-        html = "\n".join(out).replace(f'href="../../{book["slug"]}/{unit(n)}/index.html#', 'href="#')
-        write(path, page(f"{book['title']} {unit(n)}", html, 2, site, "verses"))
+        html = "\n".join(out).replace(f'href="../../{book["slug"]}/{unit(n, numbering)}/index.html#', 'href="#')
+        write(path, page(f"{book['title']} {unit(n, numbering)}", html, 2, site, "verses"))
         sizes.append((path.stat().st_size, n))
     write(DIST / book["slug"] / "index.html",
           page(book["title"], f'<h1>{book["title"]} <span lang="he" dir="rtl">{book["he_title"]}</span></h1>\n{page_list(book, pages, verses)}', 1, site))
     big, chapter = max(sizes)
-    print(f"{book['title']}: {len(pages)} {WORDS['pages'].lower()}, {sum(s for s, _ in sizes) / 1e6:.1f} MB, largest is {WORDS['page'].lower()}{unit(chapter)} at {big / 1e6:.2f} MB")
+    print(f"{book['title']}: {len(pages)} {words['pages'].lower()}, {sum(s for s, _ in sizes) / 1e6:.1f} MB, largest is {words['page'].lower()}{unit(chapter, numbering)} at {big / 1e6:.2f} MB")
     return credits([(book["title"], base), *((c["name"], t) for c, t in texts)])
 
 
 def page_list(book, pages, verses):
     """Links to every page. A tractate's are grouped by chapter, and a page where one chapter
     ends and the next begins is listed under both, the second time at the new chapter's first passage."""
+    numbering = book["numbering"]
+
     def links(some, first=1):
         return '<ol class="chapters" role="list">' + "".join(
-            f'<li><a href="{unit(n)}/index.html{f"#v{first}" if first > 1 and n == some[0] else ""}">{unit(n)}</a></li>' for n in some) + "</ol>"
-    if not DAF:
+            f'<li><a href="{unit(n, numbering)}/index.html{f"#v{first}" if first > 1 and n == some[0] else ""}">{unit(n, numbering)}</a></li>' for n in some) + "</ol>"
+    if numbering != "daf":
         return links(pages)
     out, covered = [], set()
     for node in json.loads(schema_path(book["slug"]).read_text()).get("alts", {}).get("Chapters", {}).get("nodes", []):
         ref = re.fullmatch(r"(\d+[ab])(?::(\d+))?(?:-(?:(\d+[ab])(?::)?)?(\d+)?)?", node["wholeRef"][len(book["title"]) + 1:])
         if not ref:
             sys.exit(f"{book['title']}: cannot read chapter {node['wholeRef']!r}")
-        start, end = unit_index(ref[1]), unit_index(ref[3] or ref[1])
+        start, end = unit_index(ref[1], numbering), unit_index(ref[3] or ref[1], numbering)
         some = [n for n in pages if start <= n <= end]
         covered |= {(n, v) for n in some for v in verses[n] if (n, v) >= (start, int(ref[2] or 1)) and (n, v) <= (end, int(ref[4] or 10 ** 6))}
         name = node["title"].replace("; ", ": ", 1)
         out.append(f'<h2>{escape(name, quote=False)} <span lang="he" dir="rtl">{escape(node["heTitle"], quote=False)}</span></h2>\n{links(some, int(ref[2] or 1))}')
     missing = [(n, v) for n in pages for v in verses[n] if (n, v) not in covered]
     if missing:
-        print(f"  {book['title']}: {len(missing)} passages in no chapter, from {unit(missing[0][0])}:{missing[0][1]}")
+        print(f"  {book['title']}: {len(missing)} passages in no chapter, from {unit(missing[0][0], numbering)}:{missing[0][1]}")
     return "\n".join(out) if {n for n, _ in covered} == set(pages) else links(pages)
 
 
 def contents():
-    """The home page's table of contents. It covers both sites, Tanakh first, and is the same on each."""
+    """The home page's table of contents. It covers both sites and is the same on each."""
     out = []
-    for config in sorted(filter(None, (CONFIG, OTHER)), key=lambda c: c.get("numbering") == "daf"):
-        base = "" if config is CONFIG else config["site_url"]
-        out.append(f'<h2 class="site">{config["name"]} <span lang="he" dir="rtl">{config["he_name"]}</span></h2>')
+    sites = [("" if config is CONFIG else config["site_url"], config) for config in (CONFIG, OTHER) if config]
+    for collection, he_collection in COLLECTIONS.items():
+        books = [(base, b) for base, config in sites for b in config["books"] if b.get("collection", config["name"]) == collection]
+        if books:
+            out.append(f'<h2 class="site">{collection} <span lang="he" dir="rtl">{he_collection}</span></h2>')
         for section, he_section in SECTIONS.items():
-            rows = "".join(f'<li><a href="{base}{b["slug"]}/index.html">{b["title"]} <span lang="he" dir="rtl">{b["he_title"]}</span></a></li>'
-                           for b in config["books"] if b["section"] == section)
+            # Under the heading Mishnah, "Mishnah Berakhot" is just "Berakhot".
+            rows = "".join(f'<li><a href="{base}{b["slug"]}/index.html">{b["title"].removeprefix(collection + " ")} '
+                           f'<span lang="he" dir="rtl">{b["he_title"].removeprefix(he_collection + " ")}</span></a></li>'
+                           for base, b in books if b["section"] == section)
             if rows:
                 out.append(f'<details class="section"><summary><h3>{section} <span lang="he" dir="rtl">{he_section}</span></h3></summary>\n<ul>{rows}</ul>\n</details>')
     return "\n".join(out)
+
+
+def all_credits(used):
+    """The credits page, covering both sites. Each build records its own list in credits.json, kept
+    in its repo, because the other site is built without this one's texts."""
+    used = {collection: list(dict.fromkeys(rows)) for collection, rows in used.items()}
+    (SITE / "credits.json").write_text(json.dumps(used, ensure_ascii=False, indent=1) + "\n")
+    if OTHER:
+        file = SITE / CONFIG["companion"] / "credits.json"
+        if file.exists():
+            used |= json.loads(file.read_text())
+        else:
+            print(f"  {file} is missing, so the credits cover only this site. Build the other one first.")
+    lists = "\n".join(f'<h2>{name} <span lang="he" dir="rtl">{he_name}</span></h2>\n<ul>' + "\n".join(used[name]) + "</ul>"
+                      for name, he_name in COLLECTIONS.items() if name in used)
+    return ("<h1>Versions and licenses</h1>\n<p>All texts come from the Sefaria export. Footnotes were moved below each passage, "
+            "and some commentaries combine more than one translation. Texts marked CC-BY-NC may not be used commercially.</p>\n" + lists)
 
 
 def share_verses(verses):
@@ -568,21 +606,19 @@ def main():
     config = CONFIG
     site = config["site_title"]
     shutil.rmtree(DIST, ignore_errors=True)
-    used = []
+    used = {}
     for book in config["books"]:
-        VERSES[book["title"]] = book["slug"], set(load(book, book, config["allowed_licenses"])["he"])
+        VERSES[book["title"]] = book["slug"], set(load(book, book, config["allowed_licenses"])["he"]), book["numbering"]
     with ProcessPoolExecutor(5, initializer=share_verses, initargs=(VERSES,)) as pool:
         jobs = [pool.submit(run_book, book, site, config["allowed_licenses"]) for book in config["books"]]
-        for job in jobs:
+        for book, job in zip(config["books"], jobs):
             rows, plain, tags = job.result()
-            used += rows
+            used.setdefault(book.get("collection", config["name"]), []).extend(rows)
             unlinked.update(plain)
             dropped.update(tags)
     write(DIST / "index.html", page(site, f'<h1>{escape(site)}</h1>\n<p class="tagline">{escape(config["tagline"])}</p>\n{contents()}', 0, site))
     write(DIST / "about.html", page("About", (CODE / "about.html").read_text(), 0, site))
-    write(DIST / "credits.html", page("Versions and licenses",
-          "<h1>Versions and licenses</h1>\n<p>All texts come from the Sefaria export. Footnotes were moved below each passage, "
-          "and some commentaries combine more than one translation. Texts marked CC-BY-NC may not be used commercially.</p>\n<ul>" + "\n".join(dict.fromkeys(used)) + "</ul>", 0, site))
+    write(DIST / "credits.html", page("Versions and licenses", all_credits(used), 0, site))
     for name in ("style.css", "preview.png", "icon.png"):
         shutil.copy(CODE / name, DIST)
     (DIST / ".nojekyll").touch()

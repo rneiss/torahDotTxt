@@ -4,11 +4,11 @@ Jewish texts, plain and simple: <https://rneiss.github.io/torahDotTxt/>
 
 A static site of the Tanakh with its commentaries, in plain HTML and CSS with no JavaScript. Each verse has its commentaries nested under it in `<details>` elements.
 
-The Talmud is a second site, [talmudDotTxt](https://github.com/rneiss/talmudDotTxt), because the two together would pass GitHub Pages' size limit. It has only its own settings and books, and uses the scripts and styles here.
+The Mishnah and Talmud are a second site, [talmudDotTxt](https://github.com/rneiss/talmudDotTxt), to leave room for both to grow under GitHub Pages' size limit. It has only its own settings and books, and uses the scripts and styles here.
 
 ## Building
 
-Needs Python 3.11 or later and nothing else. Clone both repositories side by side, since each home page lists the other's books.
+Needs Python 3.12 or later and nothing else. Clone both repositories side by side, since each home page lists the other's books.
 
 ```bash
 python3 fetch.py    # download the texts into cache/ (several minutes the first time)
@@ -17,7 +17,7 @@ python3 build.py    # write the site to dist/
 
 To make links between the two sites open your own copies, use `python3 build.py --local`.
 
-`python3 fetch.py --refresh` downloads everything again. Pushing to `main` builds and publishes the site with the latest texts from the export, and so does a scheduled run on the 3rd of each month, which also commits the date to `last-updated.txt`.
+`python3 fetch.py --refresh` downloads everything again. Pushing to `main` builds and publishes the site with the latest texts from the export, and so does a scheduled run on the 3rd of each month, which also commits the date to `last-updated.txt`. Each build also records the versions and licenses it used in `credits.json`, which the other site reads for its credits page.
 
 ## Changing things
 

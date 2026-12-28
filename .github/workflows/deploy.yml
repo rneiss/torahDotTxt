@@ -44,7 +44,7 @@ jobs:
       run:
         working-directory: torahDotTxt
     permissions:
-      contents: write  # to commit last-updated.txt
+      contents: write  # to commit last-updated.txt and credits.json
     steps:
       # The two repos sit side by side: this one has the scripts and Tanakh, the other the Talmud's book list for the home page.
       - uses: actions/checkout@v7
@@ -69,7 +69,7 @@ jobs:
         run: |
           git config user.name "${{ github.repository_owner }}"
           git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
-          git add last-updated.txt
+          git add last-updated.txt credits.json
           git diff --cached --quiet || { git commit -m "Update texts from the Sefaria export"; git push; }
       - uses: actions/upload-pages-artifact@v5
         with:
