@@ -1,0 +1,107 @@
+title = "Hosea"
+he_title = "הושע"
+section = "Nevi’im"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Targum Jonathan"
+title = "Targum Jonathan on Hosea"
+group = "Targum"
+lang = "arc"
+he = "Mikraot Gedolot"
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on Hosea"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = ["The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg", "Sefaria Community Translation", "Rabbi Mike Feuer, Jerusalem Anthology"]
+
+[[commentaries]]
+name = "Ibn Ezra"
+title = "Ibn Ezra on Hosea"
+group = "Rishonim"
+he = "Ibn Ezra on Hosea -- Daat"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Abarbanel"
+title = "Abarbanel on Hosea"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on Hosea"
+group = "Rishonim"
+he = "Minchat Shai"
+
+[[commentaries]]
+name = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+title = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+group = "Acharonim"
+placement = "links"
+he = "Aderet Eliyahu, Livorno 1864"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on Hosea"
+group = "Acharonim"
+he = "Malbim on Hosea--Wikisource"
+
+[[commentaries]]
+name = "Meshekh Chokhmah"
+title = "Meshekh Chokhmah"
+group = "Acharonim"
+placement = "links"
+he = "Riga, 1927"
+
+[[commentaries]]
+name = "Tze'enah Ure'enah"
+title = "Tze'enah Ure'enah"
+group = "Acharonim"
+placement = "links"
+en = "A Critical Translation into English; Edited and translated by Morris M. Faierstein. De Gruyter, 2017"
+
+[[commentaries]]
+name = "Ahavat Yehonatan"
+title = "Ahavat Yehonatan"
+group = "Acharonim"
+placement = "links"
+he = "Warsaw, 1871"
+
+[[commentaries]]
+name = "Malbim Beur Hamilot"
+title = "Malbim Beur Hamilot on Hosea"
+group = "Acharonim"
+he = "Malbim on Hosea--Wikisource"
+
+[[commentaries]]
+name = "Metzudat David"
+title = "Metzudat David on Hosea"
+group = "Acharonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Metzudat Zion"
+title = "Metzudat Zion on Hosea"
+group = "Acharonim"
+he = "On Your Way"
+
+[[commentaries]]
+name = "Nachal Sorek"
+title = "Nachal Sorek"
+group = "Acharonim"
+placement = "links"
+he = "Torah Ohr, Livorno 1795"
+
+[[commentaries]]
+name = "Tzaverei Shalal"
+title = "Tzaverei Shalal"
+group = "Acharonim"
+placement = "links"
+he = "Tzaverei Shalal, Jerusalem, 1965"

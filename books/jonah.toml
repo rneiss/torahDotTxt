@@ -1,0 +1,75 @@
+title = "Jonah"
+he_title = "יונה"
+section = "Nevi’im"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+license_en = "CC-BY-NC"  # the export says "unknown" for Jonah only; same edition as every other book
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Targum Jonathan"
+title = "Targum Jonathan on Jonah"
+group = "Targum"
+lang = "arc"
+he = "Mikraot Gedolot"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on Jonah"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = ["The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Ibn Ezra"
+title = "Ibn Ezra on Jonah"
+group = "Rishonim"
+he = "Ibn Ezra on Jonah -- Daat"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Radak"
+title = "Radak on Jonah"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Abarbanel"
+title = "Abarbanel on Jonah"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on Jonah"
+group = "Rishonim"
+he = "Minchat Shai"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on Jonah"
+group = "Acharonim"
+he = "Malbim on Jonah--Wikisource"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Tze'enah Ure'enah"
+title = "Tze'enah Ure'enah"
+group = "Acharonim"
+placement = "links"
+en = "A Critical Translation into English; Edited and translated by Morris M. Faierstein. De Gruyter, 2017"
+
+[[commentaries]]
+name = "Metzudat David"
+title = "Metzudat David on Jonah"
+group = "Acharonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Metzudat Zion"
+title = "Metzudat Zion on Jonah"
+group = "Acharonim"
+he = "On Your Way"

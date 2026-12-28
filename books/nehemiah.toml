@@ -1,0 +1,60 @@
+title = "Nehemiah"
+he_title = "נחמיה"
+section = "Ketuvim"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on Nehemiah"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = "The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg"
+
+[[commentaries]]
+name = "Ibn Ezra"
+title = "Ibn Ezra on Nehemiah"
+group = "Rishonim"
+he = "Ibn Ezra on Nehemiah -- Daat"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on Nehemiah"
+group = "Rishonim"
+he = "Minchat Shai"
+
+[[commentaries]]
+name = "Ralbag"
+title = "Ralbag on Nehemiah"
+group = "Rishonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Saadia Gaon"
+title = "Saadia Gaon on Nehemiah"
+group = "Rishonim"
+he = "Commentary on Ezra and Nehemiah, Oxford  Clarendon Press, 1882"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on Nehemiah"
+group = "Acharonim"
+he = "Malbim on Nehemiah -- Wikisource"
+en = "Trans. Betzalel Avraham Feinstein, 2026"
+
+[[commentaries]]
+name = "Metzudat David"
+title = "Metzudat David on Nehemiah"
+group = "Acharonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Metzudat Zion"
+title = "Metzudat Zion on Nehemiah"
+group = "Acharonim"
+he = "On Your Way"

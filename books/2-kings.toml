@@ -1,0 +1,117 @@
+title = "II Kings"
+he_title = "מלכים ב"
+section = "Nevi’im"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Targum Jonathan"
+title = "Targum Jonathan on II Kings"
+group = "Targum"
+lang = "arc"
+he = "Mikraot Gedolot"
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on II Kings"
+group = "Rishonim"
+he = "The Metsudah Tanach series, Lakewood, N.J"
+en = ["The Metsudah Tanach series, Lakewood, N.J", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Radak"
+he_name = "רד\"ק"
+title = "Radak on II Kings"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Abarbanel"
+title = "Abarbanel on II Kings"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on II Kings"
+group = "Rishonim"
+he = "Minchat Shai"
+
+[[commentaries]]
+name = "Ralbag"
+title = "Ralbag on II Kings"
+group = "Rishonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+title = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+group = "Acharonim"
+placement = "links"
+he = "Aderet Eliyahu, Livorno 1864"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on II Kings"
+group = "Acharonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Meshekh Chokhmah"
+title = "Meshekh Chokhmah"
+group = "Acharonim"
+placement = "links"
+he = "Riga, 1927"
+
+[[commentaries]]
+name = "Tze'enah Ure'enah"
+title = "Tze'enah Ure'enah"
+group = "Acharonim"
+placement = "links"
+en = "A Critical Translation into English; Edited and translated by Morris M. Faierstein. De Gruyter, 2017"
+
+[[commentaries]]
+name = "Ahavat Yehonatan"
+title = "Ahavat Yehonatan"
+group = "Acharonim"
+placement = "links"
+he = "Warsaw, 1871"
+
+[[commentaries]]
+name = "Metzudat David"
+title = "Metzudat David on II Kings"
+group = "Acharonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Metzudat Zion"
+title = "Metzudat Zion on II Kings"
+group = "Acharonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Nachal Sorek"
+title = "Nachal Sorek"
+group = "Acharonim"
+placement = "links"
+he = "Torah Ohr, Livorno 1795"
+
+[[commentaries]]
+name = "Tzaverei Shalal"
+title = "Tzaverei Shalal"
+group = "Acharonim"
+placement = "links"
+he = "Tzaverei Shalal, Jerusalem, 1965"
+
+[[commentaries]]
+name = "From David to Destruction"
+title = "From David to Destruction"
+group = "Modern"
+placement = "links"
+en = "From David to Destruction, Teaneck, NJ, 2019"

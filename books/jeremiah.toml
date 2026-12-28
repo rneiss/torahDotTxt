@@ -1,0 +1,102 @@
+title = "Jeremiah"
+he_title = "ירמיהו"
+section = "Nevi’im"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Targum Jonathan"
+title = "Targum Jonathan on Jeremiah"
+group = "Targum"
+lang = "arc"
+he = "Mikraot Gedolot"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on Jeremiah"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = ["The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Radak"
+he_name = "רד\"ק"
+title = "Radak on Jeremiah"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Abarbanel"
+title = "Abarbanel on Jeremiah"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on Jeremiah"
+group = "Rishonim"
+he = "Minchat Shai"
+
+[[commentaries]]
+name = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+title = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+group = "Acharonim"
+placement = "links"
+he = "Aderet Eliyahu, Livorno 1864"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on Jeremiah"
+group = "Acharonim"
+he = "On Your Way"
+en = ["Sefaria Community Translation", "Rabbi Mike Feuer, Jerusalem Anthology"]
+
+[[commentaries]]
+name = "Tze'enah Ure'enah"
+title = "Tze'enah Ure'enah"
+group = "Acharonim"
+placement = "links"
+en = "A Critical Translation into English; Edited and translated by Morris M. Faierstein. De Gruyter, 2017"
+
+[[commentaries]]
+name = "Ahavat Yehonatan"
+title = "Ahavat Yehonatan"
+group = "Acharonim"
+placement = "links"
+he = "Warsaw, 1871"
+
+[[commentaries]]
+name = "Malbim Beur Hamilot"
+title = "Malbim Beur Hamilot on Jeremiah"
+group = "Acharonim"
+he = "On Your Way"
+
+[[commentaries]]
+name = "Metzudat David"
+title = "Metzudat David on Jeremiah"
+group = "Acharonim"
+he = "On Your Way"
+en = ["Rabbi Mike Feuer, Jerusalem Anthology", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Metzudat Zion"
+title = "Metzudat Zion on Jeremiah"
+group = "Acharonim"
+he = "On Your Way"
+
+[[commentaries]]
+name = "Nachal Sorek"
+title = "Nachal Sorek"
+group = "Acharonim"
+placement = "links"
+he = "Torah Ohr, Livorno 1795"
+
+[[commentaries]]
+name = "Tzaverei Shalal"
+title = "Tzaverei Shalal"
+group = "Acharonim"
+placement = "links"
+he = "Tzaverei Shalal, Jerusalem, 1965"

@@ -1,0 +1,115 @@
+title = "I Samuel"
+he_title = "שמואל א"
+section = "Nevi’im"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Targum Jonathan"
+title = "Targum Jonathan on I Samuel"
+group = "Targum"
+lang = "arc"
+he = "Mikraot Gedolot"
+en = ["Sefaria Community Translation", "The Targum of Samuel; trans. E. van Staalduine-Sulman. Leiden Brill, 2002"]
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on I Samuel"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = ["The Metsudah Tanach series, Lakewood, N.J", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Radak"
+title = "Radak on I Samuel"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Abarbanel"
+title = "Abarbanel on I Samuel"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on I Samuel"
+group = "Rishonim"
+he = "Minchat Shai"
+
+[[commentaries]]
+name = "Ralbag"
+title = "Ralbag on I Samuel"
+group = "Rishonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+title = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+group = "Acharonim"
+placement = "links"
+he = "Aderet Eliyahu, Livorno 1864"
+
+[[commentaries]]
+name = "Chanukat HaTorah"
+title = "Chanukat HaTorah"
+group = "Acharonim"
+placement = "links"
+he = "Piotrków, 1900"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on I Samuel"
+group = "Acharonim"
+he = "On Your Way"
+en = ["Trans. Betzalel Avraham Feinstein, 2026", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Tze'enah Ure'enah"
+title = "Tze'enah Ure'enah"
+group = "Acharonim"
+placement = "links"
+en = "A Critical Translation into English; Edited and translated by Morris M. Faierstein. De Gruyter, 2017"
+
+[[commentaries]]
+name = "Ahavat Yehonatan"
+title = "Ahavat Yehonatan"
+group = "Acharonim"
+placement = "links"
+he = "Warsaw, 1871"
+
+[[commentaries]]
+name = "Metzudat David"
+title = "Metzudat David on I Samuel"
+group = "Acharonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Metzudat Zion"
+title = "Metzudat Zion on I Samuel"
+group = "Acharonim"
+he = "On Your Way"
+
+[[commentaries]]
+name = "Nachal Sorek"
+title = "Nachal Sorek"
+group = "Acharonim"
+placement = "links"
+he = "Torah Ohr, Livorno 1795"
+
+[[commentaries]]
+name = "Rishon LeTzion"
+title = "Rishon LeTzion on I Samuel"
+group = "Acharonim"
+he = "Jerusalem, 1915"
+
+[[commentaries]]
+name = "Tzaverei Shalal"
+title = "Tzaverei Shalal"
+group = "Acharonim"
+placement = "links"
+he = "Tzaverei Shalal, Jerusalem, 1965"

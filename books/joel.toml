@@ -1,0 +1,64 @@
+title = "Joel"
+he_title = "יואל"
+section = "Nevi’im"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Targum Jonathan"
+title = "Targum Jonathan on Joel"
+group = "Targum"
+lang = "arc"
+he = "Mikraot Gedolot"
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on Joel"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = ["The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Ibn Ezra"
+title = "Ibn Ezra on Joel"
+group = "Rishonim"
+he = "Ibn Ezra on Joel -- Daat"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Abarbanel"
+title = "Abarbanel on Joel"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on Joel"
+group = "Rishonim"
+he = "Minchat Shai"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on Joel"
+group = "Acharonim"
+he = "Malbim on Joel--Wikisource"
+
+[[commentaries]]
+name = "Malbim Beur Hamilot"
+title = "Malbim Beur Hamilot on Joel"
+group = "Acharonim"
+he = "Malbim on Joel--Wikisource"
+
+[[commentaries]]
+name = "Metzudat David"
+title = "Metzudat David on Joel"
+group = "Acharonim"
+he = "On Your Way"
+
+[[commentaries]]
+name = "Metzudat Zion"
+title = "Metzudat Zion on Joel"
+group = "Acharonim"
+he = "On Your Way"

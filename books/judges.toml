@@ -1,0 +1,124 @@
+title = "Judges"
+he_title = "שופטים"
+section = "Nevi’im"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Targum Jonathan"
+title = "Targum Jonathan on Judges"
+group = "Targum"
+lang = "arc"
+he = "Mikraot Gedolot"
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on Judges"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = ["The Metsudah Tanach series, Lakewood, N.J", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Radak"
+title = "Radak on Judges"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Abarbanel"
+title = "Abarbanel on Judges"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on Judges"
+group = "Rishonim"
+he = "Minchat Shai"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Ralbag"
+title = "Ralbag on Judges"
+group = "Rishonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+title = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+group = "Acharonim"
+placement = "links"
+he = "Aderet Eliyahu, Livorno 1864"
+
+[[commentaries]]
+name = "Chatam Sofer"
+title = "Chatam Sofer on Torah"
+group = "Acharonim"
+placement = "links"
+he = "Chatam Sofer on Torah, Bratislava, 1879-1893"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on Judges"
+group = "Acharonim"
+he = "Wikisource"
+en = ["Trans. Betzalel Avraham Feinstein, 2026", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Meshekh Chokhmah"
+title = "Meshekh Chokhmah"
+group = "Acharonim"
+placement = "links"
+he = "Riga, 1927"
+
+[[commentaries]]
+name = "Tze'enah Ure'enah"
+title = "Tze'enah Ure'enah"
+group = "Acharonim"
+placement = "links"
+en = "A Critical Translation into English; Edited and translated by Morris M. Faierstein. De Gruyter, 2017"
+
+[[commentaries]]
+name = "Ahavat Yehonatan"
+title = "Ahavat Yehonatan"
+group = "Acharonim"
+placement = "links"
+he = "Warsaw, 1871"
+
+[[commentaries]]
+name = "Metzudat David"
+title = "Metzudat David on Judges"
+group = "Acharonim"
+he = "On Your Way"
+en = ["Sefaria Community Translation", "Rabbi Mike Feuer, Jerusalem Anthology"]
+
+[[commentaries]]
+name = "Metzudat Zion"
+title = "Metzudat Zion on Judges"
+group = "Acharonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Nachal Sorek"
+title = "Nachal Sorek"
+group = "Acharonim"
+placement = "links"
+he = "Torah Ohr, Livorno 1795"
+
+[[commentaries]]
+name = "Rishon LeTzion"
+title = "Rishon LeTzion on Judges"
+group = "Acharonim"
+he = "Jerusalem, 1915"
+
+[[commentaries]]
+name = "Tzaverei Shalal"
+title = "Tzaverei Shalal"
+group = "Acharonim"
+placement = "links"
+he = "Tzaverei Shalal, Jerusalem, 1965"

@@ -1,0 +1,133 @@
+title = "Isaiah"
+he_title = "ישעיהו"
+section = "Nevi’im"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Targum Jonathan"
+title = "Targum Jonathan on Isaiah"
+group = "Targum"
+lang = "arc"
+he = "Mikraot Gedolot"
+en = "London Chaldee Paraphrase, 1871"
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on Isaiah"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = ["The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg", "Sefaria Community Translation", "Rabbi Mike Feuer, Jerusalem Anthology"]
+
+[[commentaries]]
+name = "Ibn Ezra"
+title = "Ibn Ezra on Isaiah"
+group = "Rishonim"
+he = "Ibn Ezra on Isaiah, by M. Friedlander; Society of Hebrew Literature, London 1877"
+en = ["Commentary of Ibn Ezra on Isaiah - trans. by M. Friedlander, 1873", "Rabbi Mike Feuer, Jerusalem Anthology", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Radak"
+title = "Radak on Isaiah"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Abarbanel"
+title = "Abarbanel on Isaiah"
+group = "Rishonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on Isaiah"
+group = "Rishonim"
+he = "Minchat Shai"
+
+[[commentaries]]
+name = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+title = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+group = "Acharonim"
+placement = "links"
+he = "Aderet Eliyahu, Livorno 1864"
+
+[[commentaries]]
+name = "Chomat Anakh"
+title = "Chomat Anakh on Isaiah"
+group = "Acharonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on Isaiah"
+group = "Acharonim"
+en = ["Sefaria Community Translation", "Rabbi Mike Feuer, Jerusalem Anthology"]
+
+[[commentaries]]
+name = "Meshekh Chokhmah"
+title = "Meshekh Chokhmah"
+group = "Acharonim"
+placement = "links"
+he = "Riga, 1927"
+
+[[commentaries]]
+name = "Shadal"
+title = "Shadal on Isaiah"
+group = "Acharonim"
+he = "Padova, 1867"
+
+[[commentaries]]
+name = "Tze'enah Ure'enah"
+title = "Tze'enah Ure'enah"
+group = "Acharonim"
+placement = "links"
+en = "A Critical Translation into English; Edited and translated by Morris M. Faierstein. De Gruyter, 2017"
+
+[[commentaries]]
+name = "Ahavat Yehonatan"
+title = "Ahavat Yehonatan"
+group = "Acharonim"
+placement = "links"
+he = "Warsaw, 1871"
+
+[[commentaries]]
+name = "Malbim Beur Hamilot"
+title = "Malbim Beur Hamilot on Isaiah"
+group = "Acharonim"
+he = "On Your Way"
+en = ["Sefaria Community Translation", "Rabbi Mike Feuer, Jerusalem Anthology"]
+
+[[commentaries]]
+name = "Metzudat David"
+title = "Metzudat David on Isaiah"
+group = "Acharonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Metzudat Zion"
+title = "Metzudat Zion on Isaiah"
+group = "Acharonim"
+he = "On Your Way"
+
+[[commentaries]]
+name = "Nachal Sorek"
+title = "Nachal Sorek"
+group = "Acharonim"
+placement = "links"
+he = "Torah Ohr, Livorno 1795"
+
+[[commentaries]]
+name = "Rishon LeTzion"
+title = "Rishon LeTzion on Isaiah"
+group = "Acharonim"
+he = "Jerusalem, 1915"
+
+[[commentaries]]
+name = "Tzaverei Shalal"
+title = "Tzaverei Shalal"
+group = "Acharonim"
+placement = "links"
+he = "Tzaverei Shalal, Jerusalem, 1965"

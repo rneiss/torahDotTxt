@@ -69,3 +69,8 @@ body:has(#show-he:checked) .commentary summary { font-size: 1.05rem; }
 .skip:focus { left: 1rem; top: .5rem; z-index: 2; padding: .25rem .5rem; background: Canvas; }
 .verses:focus { outline: none; }
 .footnote-marker a { text-decoration: none; }
+
+/* Home page: Torah, Nevi'im and Ketuvim */
+.section { margin: 1rem 0; }
+.section > summary { color: inherit; }
+.section h2 { display: inline; font-size: 1.3rem; }

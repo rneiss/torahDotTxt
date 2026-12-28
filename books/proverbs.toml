@@ -1,0 +1,90 @@
+title = "Proverbs"
+he_title = "משלי"
+section = "Ketuvim"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Aramaic Targum"
+he_name = "תרגום"
+title = "Aramaic Targum to Proverbs"
+group = "Targum"
+lang = "arc"
+he = "Mikraot Gedolot"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on Proverbs"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = ["The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Ibn Ezra"
+title = "Ibn Ezra on Proverbs"
+group = "Rishonim"
+he = "Ibn Ezra on Proverbs -- Daat"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on Proverbs"
+group = "Rishonim"
+he = "Minchat Shai"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Ralbag"
+title = "Ralbag on Proverbs"
+group = "Rishonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+title = "Aderet Eliyahu (Rabbi Yosef Chaim)"
+group = "Acharonim"
+placement = "links"
+he = "Aderet Eliyahu, Livorno 1864"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on Proverbs"
+group = "Acharonim"
+he = "Malbim on Proverbs--Wikisource"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Malbim Beur Hamilot"
+title = "Malbim Beur Hamilot on Proverbs"
+group = "Acharonim"
+he = "Malbim on Proverbs--Wikisource"
+
+[[commentaries]]
+name = "Metzudat David"
+title = "Metzudat David on Proverbs"
+group = "Acharonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Metzudat Zion"
+title = "Metzudat Zion on Proverbs"
+group = "Acharonim"
+he = "On Your Way"
+
+[[commentaries]]
+name = "Rav Peninim"
+title = "Rav Peninim on Proverbs"
+group = "Acharonim"
+he = "Rav Peninim, Warsaw 1876"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Rishon LeTzion"
+title = "Rishon LeTzion on Proverbs"
+group = "Acharonim"
+he = "Jerusalem, 1915"

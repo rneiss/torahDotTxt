@@ -1,0 +1,63 @@
+title = "I Chronicles"
+he_title = "דברי הימים א"
+section = "Ketuvim"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Aramaic Targum"
+he_name = "תרגום"
+title = "Targum of I Chronicles"
+group = "Targum"
+lang = "arc"
+he = "Wikisource Aramaic Targum to Chronicles"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on I Chronicles"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = ["The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg", "Rabbi Mike Feuer, Jerusalem Anthology"]
+
+[[commentaries]]
+name = "Radak"
+he_name = "רד\"ק"
+title = "Radak on I Chronicles"
+group = "Rishonim"
+he = "Critical edition, Hebrew text. Yitzhak Berger, 2003, 2007"
+en = ["The Commentary of Radak to Chronicles A Translation with Introduction and Supercommentary, by Yitzhak Berger, Brown University, 2007", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on I Chronicles"
+group = "Rishonim"
+he = "Minchat Shai"
+
+[[commentaries]]
+name = "Ralbag"
+title = "Ralbag on I Chronicles"
+group = "Rishonim"
+he = "On Your Way"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on I Chronicles"
+group = "Acharonim"
+he = "Malbim on I Chronicles -- Wikisource"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Metzudat David"
+title = "Metzudat David on I Chronicles"
+group = "Acharonim"
+he = "On Your Way"
+en = "Rabbi Mike Feuer, Jerusalem Anthology"
+
+[[commentaries]]
+name = "Metzudat Zion"
+title = "Metzudat Zion on I Chronicles"
+group = "Acharonim"
+he = "On Your Way"

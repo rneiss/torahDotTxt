@@ -1,0 +1,86 @@
+title = "Job"
+he_title = "איוב"
+section = "Ketuvim"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Aramaic Targum"
+he_name = "תרגום"
+title = "Aramaic Targum to Job"
+group = "Targum"
+lang = "arc"
+he = "Mikraot Gedolot"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on Job"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = ["The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Ibn Ezra"
+title = "Ibn Ezra on Job"
+group = "Rishonim"
+he = "Ibn Ezra on Job -- Daat"
+
+[[commentaries]]
+name = "Ramban"
+title = "Ramban on Job"
+group = "Rishonim"
+he = "Mossad Harav Kook, Jerusalem 1963"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on Job"
+group = "Rishonim"
+he = "Minchat Shai"
+
+[[commentaries]]
+name = "Ralbag"
+title = "Ralbag on Job"
+group = "Rishonim"
+he = "On Your Way"
+
+[[commentaries]]
+name = "Chanukat HaTorah"
+title = "Chanukat HaTorah"
+group = "Acharonim"
+placement = "links"
+he = "Piotrków, 1900"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on Job"
+group = "Acharonim"
+he = "Malbim on Job -- Wikisource"
+en = "Malbim's Job, trans. Jeremy I. Pfeffer. Ktav, 2003"
+
+[[commentaries]]
+name = "Chelkat Mechokek"
+title = "Chelkat Mechokek on Job"
+group = "Acharonim"
+placement = "links"
+he = "Chelkat Mechokek, Warsaw 1876"
+
+[[commentaries]]
+name = "Malbim Beur Hamilot"
+title = "Malbim Beur Hamilot on Job"
+group = "Acharonim"
+he = "Malbim on Job -- Wikisource"
+
+[[commentaries]]
+name = "Metzudat David"
+title = "Metzudat David on Job"
+group = "Acharonim"
+he = "On Your Way"
+
+[[commentaries]]
+name = "Metzudat Zion"
+title = "Metzudat Zion on Job"
+group = "Acharonim"
+he = "On Your Way"

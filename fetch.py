@@ -100,8 +100,9 @@ def main():
         for text in [book, *book["commentaries"]]:
             for lang, language in (("en", "English"), ("he", "Hebrew")):
                 for pin in versions(text, lang):
-                    urls = [e["json_url"] for e in index.get((text["title"], language), [])
-                            if e.get("json_url") and matches(pin, e["versionTitle"])]
+                    found = [e for e in index.get((text["title"], language), []) if e.get("json_url") and matches(pin, e["versionTitle"])]
+                    # Two titles can differ only by a trailing space; the exact one wins.
+                    urls = [e["json_url"] for e in found if len(found) == 1 or e["versionTitle"] == pin]
                     if len(urls) != 1:
                         problems.append(f"{text['title']} [{lang}] {pin!r}: {len(urls)} matches")
                     else:

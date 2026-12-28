@@ -5,4 +5,10 @@ tagline = "Jewish texts, plain and simple. The rest is commentary (and it's coll
 allowed_licenses = ["Public Domain", "CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC"]
 
 # In order. Each book is described in books/<name>.toml.
-books = ["genesis", "exodus", "leviticus", "numbers", "deuteronomy"]
+books = [
+    "genesis", "exodus", "leviticus", "numbers", "deuteronomy",
+    "joshua", "judges", "1-samuel", "2-samuel", "1-kings", "2-kings", "isaiah", "jeremiah", "ezekiel",
+    "hosea", "joel", "amos", "obadiah", "jonah", "micah", "nahum", "habakkuk", "zephaniah", "haggai", "zechariah", "malachi",
+    "psalms", "proverbs", "job", "song-of-songs", "ruth", "lamentations", "ecclesiastes", "esther",
+    "daniel", "ezra", "nehemiah", "1-chronicles", "2-chronicles",
+]

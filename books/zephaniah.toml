@@ -1,0 +1,58 @@
+title = "Zephaniah"
+he_title = "צפניה"
+section = "Nevi’im"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Targum Jonathan"
+title = "Targum Jonathan on Zephaniah"
+group = "Targum"
+lang = "arc"
+he = "Mikraot Gedolot"
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on Zephaniah"
+group = "Rishonim"
+he = "Sefaria Vocalized Edition"
+en = ["The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Ibn Ezra"
+title = "Ibn Ezra on Zephaniah"
+group = "Rishonim"
+he = "Ibn Ezra on Zephaniah -- Daat"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on Zephaniah"
+group = "Rishonim"
+he = "Minchat Shai"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on Zephaniah"
+group = "Acharonim"
+he = "Malbim on Zephaniah--Wikisource"
+en = "Trans. Betzalel Avraham Feinstein, 2026"
+
+[[commentaries]]
+name = "Malbim Beur Hamilot"
+title = "Malbim Beur Hamilot on Zephaniah"
+group = "Acharonim"
+he = "Malbim Beur Hamilot on Zephaniah--Wikisource"
+
+[[commentaries]]
+name = "Metzudat David"
+title = "Metzudat David on Zephaniah"
+group = "Acharonim"
+he = "On Your Way"
+
+[[commentaries]]
+name = "Metzudat Zion"
+title = "Metzudat Zion on Zephaniah"
+group = "Acharonim"
+he = "On Your Way"

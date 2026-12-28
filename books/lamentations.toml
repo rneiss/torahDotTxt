@@ -1,0 +1,86 @@
+title = "Lamentations"
+he_title = "איכה"
+section = "Ketuvim"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Aramaic Targum"
+he_name = "תרגום"
+title = "Aramaic Targum to Lamentations"
+group = "Targum"
+lang = "arc"
+he = "Mikraot Gedolot"
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on Lamentations"
+group = "Rishonim"
+he = "The Metsudah Five Megillot, Lakewood, N.J., 2001"
+en = ["The Metsudah Five Megillot, Lakewood, N.J., 2001", "The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Ibn Ezra"
+title = "Ibn Ezra on Lamentations"
+group = "Rishonim"
+he = "Ibn Ezra on Lamentations -- Wikisource"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on Lamentations"
+group = "Rishonim"
+he = "Arba'ah Ve'Esrim im Minhat Shai. Mantua, 1742-1744"
+
+[[commentaries]]
+name = "Torah Temimah"
+title = "Torah Temimah on Lamentations"
+group = "Acharonim"
+he = "Torah Temimah, Vilna, 1904"
+
+[[commentaries]]
+name = "Tze'enah Ure'enah"
+title = "Tze'enah Ure'enah"
+group = "Acharonim"
+placement = "links"
+en = "A Critical Translation into English; Edited and translated by Morris M. Faierstein. De Gruyter, 2017"
+
+[[commentaries]]
+name = "Alon Bakhut"
+title = "Alon Bakhut on Lamentations"
+group = "Acharonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Devarim Nichumim"
+title = "Devarim Nichumim on Lamentations"
+group = "Acharonim"
+he = "Alshich on Five Megillot, Warsaw, 1862"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Lechem Dim'ah"
+title = "Lechem Dim'ah on Eikhah"
+group = "Acharonim"
+he = "Warsaw, 1860"
+
+[[commentaries]]
+name = "Nachal Eshkol"
+title = "Nachal Eshkol on Lamentations"
+group = "Acharonim"
+he = "Nachal Eshkol al Hamesh Megilot, Warsaw, 1889"
+
+[[commentaries]]
+name = "Palgei Mayim"
+title = "Palgei Mayim on Lamentations"
+group = "Acharonim"
+he = "Alshich on Five Megillot, Warsaw, 1862"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Rishon LeTzion"
+title = "Rishon LeTzion on Lamentations"
+group = "Acharonim"
+he = "Jerusalem, 1915"

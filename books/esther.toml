@@ -1,0 +1,155 @@
+title = "Esther"
+he_title = "אסתר"
+section = "Ketuvim"
+en = "THE JPS TANAKH Gender-Sensitive Edition"
+he = "Miqra according to the Masorah"
+
+# See genesis.toml for what each field means.
+
+[[commentaries]]
+name = "Aramaic Targum"
+he_name = "תרגום"
+title = "Aramaic Targum to Esther"
+group = "Targum"
+lang = "arc"
+he = "Mikraot Gedolot"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Targum Sheni"
+title = "Targum Sheni on Esther"
+group = "Targum"
+lang = "arc"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Rashi"
+title = "Rashi on Esther"
+group = "Rishonim"
+he = "The Metsudah Five Megillot, Lakewood, N.J., 2001"
+en = ["The Metsudah Five Megillot, Lakewood, N.J., 2001", "The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg", "Sefaria Community Translation"]
+
+[[commentaries]]
+name = "Ibn Ezra"
+title = "Ibn Ezra on Esther"
+group = "Rishonim"
+he = "Kol Sason, Krotoschin, 1840"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Minchat Shai"
+title = "Minchat Shai on Esther"
+group = "Rishonim"
+he = "Arba'ah Ve'Esrim im Minhat Shai. Mantua, 1742-1744"
+
+[[commentaries]]
+name = "Ralbag"
+he_name = "רלב\"ג"
+title = "Ralbag Esther"
+group = "Rishonim"
+he = "Perush al Hamesh Megillot, Konigsberg, 1860"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Immanuel of Rome"
+title = "Immanuel of Rome on Esther"
+group = "Rishonim"
+he = "BP Parma 2843 De Rossi 615"
+
+[[commentaries]]
+name = "Joseph ibn Yahya"
+title = "Joseph ibn Yahya on Esther"
+group = "Rishonim"
+he = "Perush Chamesh Megillot u-Ketuvim. Joseph ibn Yahya. Bologna 1538"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Second Version of Ibn Ezra"
+title = "Second Version of Ibn Ezra on Esther"
+group = "Rishonim"
+he = "Ibn Ezra's Commentary on the Book of Esther, London, 1850."
+
+[[commentaries]]
+name = "Shelom Esther"
+title = "Shelom Esther"
+group = "Rishonim"
+he = "Shelom Ester, Constantinople 1585"
+
+[[commentaries]]
+name = "Chomat Anakh"
+title = "Chomat Anakh on Esther"
+group = "Acharonim"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Malbim"
+title = "Malbim on Esther"
+group = "Acharonim"
+he = "On Your Way"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Meshekh Chokhmah"
+title = "Meshekh Chokhmah"
+group = "Acharonim"
+placement = "links"
+he = "Riga, 1927"
+
+[[commentaries]]
+name = "Torah Temimah"
+title = "Torah Temimah on Esther"
+group = "Acharonim"
+he = "Torah Temimah, Vilna, 1904"
+
+[[commentaries]]
+name = "Tze'enah Ure'enah"
+title = "Tze'enah Ure'enah"
+group = "Acharonim"
+placement = "links"
+en = "A Critical Translation into English; Edited and translated by Morris M. Faierstein. De Gruyter, 2017"
+
+[[commentaries]]
+name = "Masat Moshe"
+title = "Masat Moshe on Esther"
+group = "Acharonim"
+he = "Alshich on Five Megillot, Warsaw, 1862"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Megillat Setarim"
+title = "Megillat Setarim on Esther"
+group = "Acharonim"
+he = "Alshich on Five Megillot, Warsaw, 1862"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Mekhir Yayin"
+title = "Mekhir Yayin on Esther"
+group = "Acharonim"
+he = "Mechir Yayin, Warsaw 1880"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Nachal Eshkol"
+title = "Nachal Eshkol on Esther"
+group = "Acharonim"
+he = "Nachal Eshkol al Hamesh Megilot, Warsaw, 1889"
+
+[[commentaries]]
+name = "Ohr Chadash"
+title = "Ohr Chadash"
+group = "Acharonim"
+he = "Ohr Chadash, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2014"
+en = "Sefaria Community Translation"
+
+[[commentaries]]
+name = "Rishon LeTzion"
+title = "Rishon LeTzion on Esther"
+group = "Acharonim"
+he = "Jerusalem, 1915"
+
+[[commentaries]]
+name = "Yesha Elohim"
+title = "Yesha Elohim on Esther"
+group = "Acharonim"
+he = "Yesha Elohim, Venice 1595"

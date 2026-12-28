@@ -94,10 +94,15 @@ class Cleaner(HTMLParser):
         self.frames[-1][0].append(text)
 
 
+def mend(raw):
+    """Close end tags that lost their ">", as in "</b meaning", which would swallow the words after them."""
+    return re.sub(r"</([a-z]+)(?=\s+[^\s>])", r"</\1>", raw)
+
+
 def clean(raw, lang="he", key=None):
     """Return (html, [(marker, note html)]). With a key, link markers and notes to each other."""
     p = Cleaner(lang)
-    p.feed(raw)
+    p.feed(mend(raw))
     p.close()
     while len(p.frames) > 1:
         p.close_frame()
@@ -201,6 +206,8 @@ def load(book, text, allowed, links=()):
         merged = loaded[lang] = {}
         for pin in versions(text, lang):
             data = json.loads(cache_path(text["title"], lang, pin).read_text())
+            if data.get("license") in (None, "", "unknown"):  # a book file may supply what the export lacks
+                data["license"] = text.get(f"license_{lang}", data.get("license"))
             if data.get("license") not in allowed:
                 sys.exit(f"{text['title']} [{lang}]: license {data.get('license')!r} not allowed")
             if text.get("placement") == "links":
@@ -308,6 +315,7 @@ def credits(texts):
     return rows
 
 
+SECTIONS = {"Torah": "תורה", "Nevi’im": "נביאים", "Ketuvim": "כתובים"}  # headings on the home page
 GROUPS = {"Targum": "תרגום", "Rishonim": "ראשונים", "Acharonim": "אחרונים", "Modern": "מודרניים"}
 
 
@@ -442,8 +450,13 @@ def main():
             used += rows
             unlinked.update(plain)
             dropped.update(tags)
-    items = "".join(f'<li><a href="{b["slug"]}/index.html">{b["title"]} <span lang="he" dir="rtl">{b["he_title"]}</span></a></li>' for b in config["books"])
-    write(DIST / "index.html", page(site, f'<h1>{escape(site)}</h1>\n<p class="tagline">{escape(config["tagline"])}</p>\n<ul>{items}</ul>', 0, site))
+    items = ""
+    for section, he_section in SECTIONS.items():
+        rows = "".join(f'<li><a href="{b["slug"]}/index.html">{b["title"]} <span lang="he" dir="rtl">{b["he_title"]}</span></a></li>'
+                       for b in config["books"] if b["section"] == section)
+        items += (f'<details class="section"><summary><h2>{section} <span lang="he" dir="rtl">{he_section}</span></h2></summary>\n'
+                  f'<ul>{rows}</ul>\n</details>\n')
+    write(DIST / "index.html", page(site, f'<h1>{escape(site)}</h1>\n<p class="tagline">{escape(config["tagline"])}</p>\n{items}', 0, site))
     write(DIST / "about.html", page("About", (ROOT / "about.html").read_text(), 0, site))
     write(DIST / "credits.html", page("Versions and licenses",
           "<h1>Versions and licenses</h1>\n<p>All texts come from the Sefaria export. Footnotes were moved below each passage, "
