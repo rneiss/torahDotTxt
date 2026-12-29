@@ -4,7 +4,7 @@ Jewish texts, plain and simple: <https://rneiss.github.io/torahDotTxt/>
 
 A static site of the Tanakh and classic midrash with commentaries, in plain HTML and CSS with no JavaScript. Each verse or section has its commentaries nested under it in `<details>` elements, and a list of connections: Sefaria's links between the books of both sites, except those of type "related", which are only loosely thematic.
 
-The Mishnah and Talmud are a second site, [talmudDotTxt](https://github.com/rneiss/talmudDotTxt), to leave room for both to grow under GitHub Pages' size limit. It has only its own settings and books, and uses the scripts and styles here.
+The Mishnah, Talmud and Chasidut are a second site, [talmudDotTxt](https://github.com/rneiss/talmudDotTxt), to leave room for both to grow under GitHub Pages' size limit. It has only its own settings and books, and uses the scripts and styles here.
 
 ## Building
 
@@ -23,7 +23,7 @@ To make links between the two sites open your own copies, use `python3 build.py 
 
 - `config.toml`: title, tagline, allowed licenses and the list of books
 - `books/*.toml`: the commentaries for each book and the exact version of each text (fields are explained in `books/genesis.toml`)
-  - A midrash has `numbering = "midrash"` and gets a page for each chapter or named section. `divisions = "Parasha"` makes a page for each parashah instead, `sections = true` lists the parts of each page on the book's own page, and `page`, `pages`, `he_pages` and so on change what pages are called.
+  - A book of midrash or Chasidut has `numbering = "midrash"` and gets a page for each chapter or named section. `divisions = "Parasha"` makes a page for each parashah instead, `split` names sections whose own sections should be pages, `batch` puts several short chapters on a page, `sections = true` lists the parts of each page on the book's own page, and `page`, `pages`, `he_pages` and so on change what pages are called.
 - `about.html`: the About page
 - `style.css`: all styling, including the Hebrew/English switch
 - `fonts/`: the Hebrew font, Taamey Frank CLM, with its license

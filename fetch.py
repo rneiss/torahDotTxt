@@ -152,7 +152,7 @@ def main():
     books = config["books"]
     others = []
     if "companion" in config:  # its texts without commentaries, to tell which of the places linked to exist
-        others = [{**b, "en": b["en"] if b["numbering"] == "midrash" else [], "commentaries": []} for b in load_config((SITE / config["companion"]).resolve())["books"]]
+        others = [{**b, "en": b.get("en", []) if b["numbering"] == "midrash" else [], "commentaries": []} for b in load_config((SITE / config["companion"]).resolve())["books"]]
     jobs, problems, own = {}, [], set()
     for book in books + others:
         for text in [book, *book["commentaries"]]:

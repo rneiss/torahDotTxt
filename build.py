@@ -302,7 +302,9 @@ def slugify(name):
 @cache
 def layout(slug):
     """How a midrash, which may have named sections and any number of levels, becomes pages of numbered parts.
-    A page is a chapter or a named section, or with `divisions` one of the book's divisions by parashah.
+    A page is a chapter or a named section. In a book file, `split` names sections too long for one page, whose
+    own sections become pages; `batch` puts that many short chapters on each page; and `divisions` makes
+    pages of the book's divisions by parashah.
     Returns ({page number: page}, {path in the text: (page number, part number)})."""
     book = next(b for config in (CONFIG, OTHER) if config for b in config["books"] if b["slug"] == slug)
     trees = [json.loads(cache_path(book["title"], lang, pin).read_text())["text"] for lang in ("he", "en") for pin in versions(book, lang)]
@@ -319,7 +321,20 @@ def layout(slug):
                 name_sections(tree[key], sub, (*path, key) if key else path)
 
     def in_order(path):
-        return [(0, order[path[:i + 1]]) if isinstance(x, str) else (1, x) for i, x in enumerate(path)]
+        # Chapters outside any named section belong where the unnamed section "" is.
+        return [(order[path[:i + 1]], 0) if isinstance(x, str) else (order.get((*path[:i], ""), 0), x) for i, x in enumerate(path)]
+
+    def words(path, start=0):
+        """English and Hebrew for path[start:], such as "Chapter 2 10" or "3:1"."""
+        en = he = ""
+        for i in range(start, len(path)):
+            x, after_number = path[i], i > start and isinstance(path[i - 1], int)
+            if isinstance(x, int):
+                en, he = (f"{text}{':' if after_number else ' ' if text else ''}{n}" for text, n in ((en, x), (he, numeral(x))))
+            else:
+                between = "" if i == start else " " if after_number else sep
+                en, he = en + between + x, he + between + he_names[path[:i + 1]]
+        return en, he
 
     name_sections(trees[0], schema["schema"])
     divisions = []
@@ -327,23 +342,34 @@ def layout(slug):
         start = re.match(r"[ ,]+(\d+)(?::(\d+))?", node["wholeRef"][len(book["title"]):])
         divisions.append(((int(start[1]), int(start[2] or 1)), node["title"], node["heTitle"]))
     pages, spots, ids = {}, {}, {}
+    split, batch, sep = set(book.get("split", ())), book.get("batch"), ", "
+    last = max((p[0] for tree in trees for p, _ in paths(tree) if isinstance(p[0], int)), default=0)
     for path in sorted({p for tree in trees for p, _ in paths(tree)}, key=in_order):
         if divisions:
             _, en, he = [d for d in divisions if d[0] <= path][-1]
-            rest = path
+            depth, key, above = 0, en, ()
+        elif batch and isinstance(path[0], int):
+            first = (path[0] - 1) // batch * batch + 1
+            end = min(first + batch - 1, last)
+            en, he = f"{first}–{end}", f"{numeral(first)}–{numeral(end)}"
+            depth, key, above = 0, en, ()
         else:
-            en, he, rest = path[0], he_names.get(path[:1]), path[1:]
-        named = isinstance(en, str)
-        n = ids.setdefault(en, len(ids) + 1)
-        page = pages.setdefault(n, {"slug": slugify(en) if named else str(en), "named": named, "en": en if named else str(en),
-                                    "he": he if named else numeral(en), "parts": {}})
+            depth = 1
+            while len(path) > depth + 1 and ", ".join(map(str, path[:depth])) in split:
+                depth += 1
+            en, he = words(path[:depth])
+            key, above = path[:depth], path[:depth - 1]
+        n = ids.setdefault(key, len(ids) + 1)
+        page = pages.setdefault(n, {"slug": slugify(en), "named": not en.isdigit(), "en": en, "he": he, "parts": {},
+                                    # What the book's own page shows: a heading for the section it is in, and its name there.
+                                    "above": words(above), "short": words(path[:depth], len(above)) if depth else (en, he),
+                                    "whole": depth == 0, "between": ":" if depth and isinstance(path[depth - 1], int) else " "})
         v = len(page["parts"]) + 1
         spots[path] = n, v
-        names = [x for x in rest if isinstance(x, str)]
-        numbers = [x for x in rest if isinstance(x, int)]
-        he_part = [he_names[path[:len(path) - len(rest) + i + 1]] for i, x in enumerate(rest) if isinstance(x, str)]
-        page["parts"][v] = {"id": slugify("-".join(map(str, rest))), "group": rest[:-1],
-                            "en": " ".join([*names, ":".join(map(str, numbers))]), "he": " ".join([*he_part, ":".join(map(numeral, numbers))])}
+        rest, sep = path[depth:], " "
+        en_part, he_part = words(path, depth)
+        sep = ", "
+        page["parts"][v] = {"id": slugify("-".join(map(str, rest))), "group": rest[:-1], "en": en_part, "he": he_part}
     if len({p["slug"] for p in pages.values()}) != len(pages):
         sys.exit(f"{book['title']}: two pages have the same address")
     return pages, spots
@@ -356,6 +382,22 @@ def place_by_layout(text, spots):
         depth = next((d for d in range(len(path), 0, -1) if path[:d] in spots), 0)
         # A comment on a section the book does not have is counted as outside it.
         placed.setdefault(spots[path[:depth]] if depth else (0, path), {})[path[depth:]] = raw
+    return placed
+
+
+def place_by_markers(text, book, name):
+    """A commentary numbered by notes: the book's own text has a marker where each note belongs,
+    counting from 1 in every section."""
+    spots, notes = layout(book["slug"])[1], {}
+    for pin in versions(book, "he"):
+        for path, raw in paths(json.loads(cache_path(book["title"], "he", pin).read_text())["text"]):
+            for tag in re.findall(r"<i [^>]*data-commentator[^>]*>", raw):
+                order = re.search(r'data-order="(\d+)"', tag)
+                if order and f'data-commentator="{name}"' in tag:
+                    notes.setdefault((path[0], int(order[1])), spots[path])
+    placed = {}
+    for path, raw in paths(text):
+        placed.setdefault(notes.get(path[:2], (0, path)), {})[path[1:]] = raw
     return placed
 
 
@@ -372,7 +414,9 @@ def load(book, text, allowed, links=()):
                 data["license"] = text.get(f"license_{lang}", data.get("license"))
             if data.get("license") not in allowed:
                 sys.exit(f"{text['title']} [{lang}]: license {data.get('license')!r} not allowed")
-            if book.get("numbering") == "midrash":
+            if text.get("placement") == "markers":
+                placed = place_by_markers(data["text"], book, text["name"])
+            elif book.get("numbering") == "midrash":
                 placed = place_by_layout(data["text"], layout(book["slug"])[1])
             elif text.get("placement") == "links":
                 placed = place_by_links(data["text"], text["title"], links, loaded["unresolved"] if lang == "he" else [])
@@ -501,9 +545,11 @@ def credits(texts):
 SECTIONS = {"Torah": "תורה", "Prophets": "נביאים", "Writings": "כתובים",
             "Midrash Rabbah": "מדרש רבה", "Aggadic Midrash": "מדרשי אגדה", "Halakhic Midrash": "מדרשי הלכה",
             "Seder Zeraim": "סדר זרעים", "Seder Moed": "סדר מועד", "Seder Nashim": "סדר נשים",
-            "Seder Nezikin": "סדר נזיקין", "Seder Kodashim": "סדר קדשים", "Seder Tahorot": "סדר טהרות"}  # headings on the home page
+            "Seder Nezikin": "סדר נזיקין", "Seder Kodashim": "סדר קדשים", "Seder Tahorot": "סדר טהרות",
+            "Early Works": "ספרים מוקדמים", "Chabad": "חב״ד", "Breslov": "ברסלב", "Izhbitz": "איזביצא",
+            "R' Tzadok HaKohen": "ר׳ צדוק הכהן", "Piaseczno Rebbe": "האדמו״ר מפיאסצנה", "Other Works": "ספרים נוספים"}  # headings on the home page
 # The home page's main headings, in order. A book belongs to its site's, unless its file has a `collection`.
-COLLECTIONS = {"Tanakh": "תנ״ך", "Midrash": "מדרש", "Mishnah": "משנה", "Talmud": "תלמוד"}
+COLLECTIONS = {"Tanakh": "תנ״ך", "Midrash": "מדרש", "Mishnah": "משנה", "Talmud": "תלמוד", "Chasidut": "חסידות"}
 GROUPS = {"Targum": "תרגום", "Rishonim": "ראשונים", "Acharonim": "אחרונים", "Modern": "מודרניים"}
 
 
@@ -514,7 +560,7 @@ def label(en, he):
 
 def numeral(n):
     """Hebrew numeral for a chapter number: 15 is טו, 119 is קיט."""
-    out = "ק" * (n // 100)
+    out = "ת" * (n // 400) + ("", "ק", "ר", "ש")[n % 400 // 100]
     n %= 100
     if n in (15, 16):
         return out + "ט" + "וז"[n - 15]
@@ -588,9 +634,9 @@ class Places:
         if not self.midrash:
             return f"{unit(n, self.book['numbering'])}:{v}", f"{he_unit(n, self.book['numbering'])}:{numeral(v)}"
         page, part = self.midrash[n], self.midrash[n]["parts"][v]
-        if "divisions" in self.book:  # the parts' own numbers are complete
+        if page["whole"]:  # the parts' own numbers are complete
             return part["en"], part["he"]
-        between = " " if page["named"] else ":"
+        between = page["between"] if part["en"][0].isdigit() else ", "
         return page["en"] + between + part["en"], page["he"] + between + part["he"]
 
     def link(self, first, last, title):
@@ -605,11 +651,12 @@ class Places:
                 en, he = (text, he) if i == 0 else (en, text)
         if title:
             collection = self.book["collection"]
-            comma = "," if self.midrash and self.midrash[n]["named"] and "divisions" not in self.book else ""
+            comma = "," if self.midrash and self.midrash[n]["named"] and not self.midrash[n]["whole"] else ""
             en = f'{self.book["title"].removeprefix(collection + " ")}{comma} {en}'
             he = f'{self.book["he_title"].removeprefix(COLLECTIONS[collection] + " ")}{comma} {he}'
+        wrap = ' class="long"' if max(len(en), len(he)) > 32 else ""  # too long to keep on one line of a phone
         page, part = (self.midrash[n]["slug"], self.midrash[n]["parts"][v]["id"]) if self.midrash else (unit(n, self.book["numbering"]), v)
-        return f'<a href="{self.base}{self.book["slug"]}/{page}/index.html#v{part}">{label(escape(en, quote=False), escape(he, quote=False))}</a>'
+        return f'<a href="{self.base}{self.book["slug"]}/{page}/index.html#v{part}"{wrap}>{label(escape(en, quote=False), escape(he, quote=False))}</a>'
 
 
 LONGEST = 10  # connections to longer passages are left out, as too broad to be useful
@@ -652,9 +699,14 @@ def connections():
                     books.append([])
                 books[-1].append(link(i, first, last, i != before))
                 before = i
-            pages.setdefault(title, {})[at] = len(refs), "\n".join(
-                f"<p><b>{label(name, COLLECTIONS[name])}</b> " + " · ".join(", ".join(b) for b in books) + "</p>" for name, books in groups.items())
+            pages.setdefault(title, {})[at] = len(refs), "\n".join(connection_group(name, books) for name, books in groups.items())
     return pages
+
+
+def connection_group(name, books):
+    """The links to one collection, with a line for each book."""
+    rows = "".join(f"<li>{', '.join(b)}</li>" for b in books)
+    return f'<h3>{label(name, COLLECTIONS[name])} ({sum(map(len, books))})</h3><ul role="list">{rows}</ul>'
 
 
 def build_book(book, site, allowed, connected):
@@ -783,11 +835,21 @@ def midrash_list(book, pages):
         return f'<a href="{page["slug"]}/index.html{f"#v{first["id"]}" if group else ""}">{words or page["en"]}</a>'
 
     def both(page):
-        return link(page, words=f'{page["en"]} <span lang="he" dir="rtl">{page["he"]}</span>') if page["named"] else link(page)
+        en, he = page["short"]
+        return link(page, words=en if en == he or en[0].isdigit() else f'{en} <span lang="he" dir="rtl">{he}</span>')
 
     if not book.get("sections"):
-        rows = "".join(f"<li>{both(p)}</li>" for p in pages.values())
-        return f'<ol class="chapters{" named" if all(p["named"] for p in pages.values()) else ""}" role="list">{rows}</ol>'
+        out, runs = [], []
+        for page in pages.values():  # runs of pages in the same section, and of the same kind
+            kind = page["above"], page["short"][0][0].isdigit()
+            if not runs or runs[-1][0] != kind:
+                runs.append((kind, []))
+            runs[-1][1].append(page)
+        for i, (((en, he), numbered), some) in enumerate(runs):
+            if en and (i == 0 or runs[i - 1][0][0] != (en, he)):
+                out.append(f'<h2>{en} <span lang="he" dir="rtl">{he}</span></h2>')
+            out.append(f'<ol class="chapters{"" if numbered else " named"}" role="list">' + "".join(f"<li>{both(p)}</li>" for p in some) + "</ol>")
+        return "\n".join(out)
     out = []
     for page in pages.values():
         groups = [g for g in dict.fromkeys(p["group"] for p in page["parts"].values()) if g]
@@ -807,7 +869,7 @@ def contents():
         for section, he_section in SECTIONS.items():
             # Under the heading Mishnah, "Mishnah Berakhot" is just "Berakhot".
             rows = "".join(f'<li><a href="{base}{b["slug"]}/index.html">{b["title"].removeprefix(collection + " ")} '
-                           f'<span lang="he" dir="rtl">{b["he_title"].removeprefix(he_collection + " ")}</span></a></li>'
+                           f'<span lang="he" dir="rtl">{b["he_title"].removeprefix(he_collection + " ")}</span></a>{f" <small>{b['note']}</small>" if "note" in b else ""}</li>'
                            for base, b in books if b["section"] == section)
             if rows:
                 out.append(f'<details class="section"><summary><h3>{section} <span lang="he" dir="rtl">{he_section}</span></h3></summary>\n<ul>{rows}</ul>\n</details>')
