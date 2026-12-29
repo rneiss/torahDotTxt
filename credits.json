@@ -463,5 +463,951 @@
   "<li>Sifrei Bamidbar, English: <a href=\"https://www.sefaria.org\">Sefaria Community Translation</a> (CC0)</li>",
   "<li>Sifrei Devarim, original: <a href=\"https://www.sefaria.org/\">Sefaria Vocalized Edition</a> (CC0)</li>",
   "<li>Sifrei Devarim, English: <a href=\"http://sefaria.org\">Trans. by Marty Jaffee, 2015</a> (CC-BY-NC)</li>"
- ]
+ ],
+ "translated": {
+  "Genesis": [
+   1533,
+   1533
+  ],
+  "Exodus": [
+   1210,
+   1210
+  ],
+  "Leviticus": [
+   859,
+   859
+  ],
+  "Numbers": [
+   1288,
+   1288
+  ],
+  "Deuteronomy": [
+   956,
+   956
+  ],
+  "Joshua": [
+   658,
+   658
+  ],
+  "Judges": [
+   618,
+   618
+  ],
+  "I Samuel": [
+   811,
+   811
+  ],
+  "II Samuel": [
+   695,
+   695
+  ],
+  "I Kings": [
+   817,
+   817
+  ],
+  "II Kings": [
+   719,
+   719
+  ],
+  "Isaiah": [
+   1291,
+   1291
+  ],
+  "Jeremiah": [
+   1364,
+   1364
+  ],
+  "Ezekiel": [
+   1273,
+   1273
+  ],
+  "Hosea": [
+   197,
+   197
+  ],
+  "Joel": [
+   73,
+   73
+  ],
+  "Amos": [
+   146,
+   146
+  ],
+  "Obadiah": [
+   21,
+   21
+  ],
+  "Jonah": [
+   48,
+   48
+  ],
+  "Micah": [
+   105,
+   105
+  ],
+  "Nahum": [
+   47,
+   47
+  ],
+  "Habakkuk": [
+   56,
+   56
+  ],
+  "Zephaniah": [
+   53,
+   53
+  ],
+  "Haggai": [
+   38,
+   38
+  ],
+  "Zechariah": [
+   211,
+   211
+  ],
+  "Malachi": [
+   55,
+   55
+  ],
+  "Psalms": [
+   2527,
+   2527
+  ],
+  "Proverbs": [
+   915,
+   915
+  ],
+  "Job": [
+   1070,
+   1070
+  ],
+  "Song of Songs": [
+   117,
+   117
+  ],
+  "Ruth": [
+   85,
+   85
+  ],
+  "Lamentations": [
+   154,
+   154
+  ],
+  "Ecclesiastes": [
+   222,
+   222
+  ],
+  "Esther": [
+   167,
+   167
+  ],
+  "Daniel": [
+   357,
+   357
+  ],
+  "Ezra": [
+   280,
+   280
+  ],
+  "Nehemiah": [
+   405,
+   405
+  ],
+  "I Chronicles": [
+   943,
+   943
+  ],
+  "II Chronicles": [
+   822,
+   822
+  ],
+  "Bereshit Rabbah": [
+   1036,
+   1036
+  ],
+  "Shemot Rabbah": [
+   464,
+   464
+  ],
+  "Vayikra Rabbah": [
+   330,
+   330
+  ],
+  "Bamidbar Rabbah": [
+   444,
+   444
+  ],
+  "Devarim Rabbah": [
+   160,
+   160
+  ],
+  "Shir HaShirim Rabbah": [
+   264,
+   264
+  ],
+  "Ruth Rabbah": [
+   88,
+   88
+  ],
+  "Eikhah Rabbah": [
+   186,
+   186
+  ],
+  "Kohelet Rabbah": [
+   271,
+   271
+  ],
+  "Esther Rabbah": [
+   136,
+   136
+  ],
+  "Midrash Tanchuma": [
+   2122,
+   2122
+  ],
+  "Midrash Tanchuma Buber": [
+   2086,
+   2086
+  ],
+  "Pirkei DeRabbi Eliezer": [
+   656,
+   655
+  ],
+  "Mekhilta DeRabbi Yishmael": [
+   2043,
+   1947
+  ],
+  "Sifra": [
+   2766,
+   2743
+  ],
+  "Sifrei Bamidbar": [
+   295,
+   291
+  ],
+  "Sifrei Devarim": [
+   2340,
+   2340
+  ]
+ },
+ "commentaries": {
+  "Tanakh": {
+   "Onkelos": [
+    "תרגום אונקלוס",
+    "Targum",
+    5846,
+    5846
+   ],
+   "Targum Jonathan": [
+    "תרגום יונתן",
+    "Targum",
+    15134,
+    9965
+   ],
+   "Tafsir Rasag": [
+    "תפסיר רס\"ג",
+    "Targum",
+    5846,
+    261
+   ],
+   "Targum Jerusalem": [
+    "תרגום ירושלמי",
+    "Targum",
+    879,
+    854
+   ],
+   "Targum Neofiti": [
+    "תרגום ניאופיטי",
+    "Targum",
+    8,
+    8
+   ],
+   "Rashi": [
+    "רש\"י",
+    "Rishonim",
+    28235,
+    28089
+   ],
+   "Rabbeinu Chananel": [
+    "רבינו חננאל",
+    "Rishonim",
+    101,
+    94
+   ],
+   "Rashbam": [
+    "רשב\"ם",
+    "Rishonim",
+    2511,
+    2349
+   ],
+   "Ibn Ezra": [
+    "אבן עזרא",
+    "Rishonim",
+    19339,
+    9762
+   ],
+   "Radak": [
+    "רד\"ק",
+    "Rishonim",
+    7074,
+    4016
+   ],
+   "Ramban": [
+    "רמב\"ן",
+    "Rishonim",
+    3408,
+    2129
+   ],
+   "Da'at Zekenim": [
+    "דעת זקנים",
+    "Rishonim",
+    1218,
+    1180
+   ],
+   "Sforno": [
+    "ספורנו",
+    "Rishonim",
+    4121,
+    3586
+   ],
+   "Abarbanel": [
+    "אברבנאל",
+    "Rishonim",
+    3713,
+    453
+   ],
+   "Ba'al HaTurim": [
+    "בעל הטורים",
+    "Rishonim",
+    9,
+    9
+   ],
+   "Bartenura": [
+    "ברטנורא",
+    "Rishonim",
+    1303,
+    26
+   ],
+   "Bekhor Shor": [
+    "בכור שור",
+    "Rishonim",
+    2995,
+    139
+   ],
+   "Chizkuni": [
+    "חזקוני",
+    "Rishonim",
+    5801,
+    5530
+   ],
+   "Hadar Zekenim": [
+    "הדר זקנים",
+    "Rishonim",
+    1595,
+    1
+   ],
+   "Kitzur Ba'al HaTurim": [
+    "קיצור בעל הטורים",
+    "Rishonim",
+    2606,
+    239
+   ],
+   "Minchat Shai": [
+    "מנחת שי",
+    "Rishonim",
+    11589,
+    11
+   ],
+   "Rabbeinu Bahya": [
+    "רבנו בחיי",
+    "Rishonim",
+    5562,
+    5453
+   ],
+   "Ralbag": [
+    "רלב\"ג",
+    "Rishonim",
+    6994,
+    158
+   ],
+   "Ralbag Beur HaMilot": [
+    "רלב\"ג ביאור המלות",
+    "Rishonim",
+    3656,
+    8
+   ],
+   "Recanati": [
+    "רקנאטי",
+    "Rishonim",
+    397,
+    4
+   ],
+   "Riva": [
+    "ריב\"א",
+    "Rishonim",
+    851,
+    0
+   ],
+   "Rosh": [
+    "רא\"ש",
+    "Rishonim",
+    681,
+    1
+   ],
+   "Saadia Gaon": [
+    "ר' סעדיה גאון",
+    "Rishonim",
+    682,
+    20
+   ],
+   "Toledot Yitzchak": [
+    "תולדות יצחק",
+    "Rishonim",
+    826,
+    1
+   ],
+   "Tur HaArokh": [
+    "הטור הארוך",
+    "Rishonim",
+    2841,
+    2789
+   ],
+   "Tzror HaMor": [
+    "צרור המור",
+    "Rishonim",
+    1511,
+    4
+   ],
+   "Siftei Chakhamim": [
+    "שפתי חכמים",
+    "Acharonim",
+    5885,
+    5810
+   ],
+   "Kli Yakar": [
+    "כלי יקר",
+    "Acharonim",
+    2148,
+    2148
+   ],
+   "Or HaChaim": [
+    "אור החיים",
+    "Acharonim",
+    5864,
+    5734
+   ],
+   "Aderet Eliyahu": [
+    "אדרת אליהו",
+    "Acharonim",
+    3535,
+    8
+   ],
+   "Aderet Eliyahu (Rabbi Yosef Chaim)": [
+    "אדרת אליהו (ר' יוסף חיים)",
+    "Acharonim",
+    826,
+    1
+   ],
+   "Alshekh": [
+    "תורת משה - אלשיך",
+    "Acharonim",
+    4006,
+    120
+   ],
+   "Avi Ezer": [
+    "אבי עזר",
+    "Acharonim",
+    686,
+    18
+   ],
+   "Ba'alei Brit Avram": [
+    "בעלי ברית אברם",
+    "Acharonim",
+    129,
+    4
+   ],
+   "Beit HaLevi": [
+    "בית הלוי",
+    "Acharonim",
+    94,
+    3
+   ],
+   "Chanukat HaTorah": [
+    "חנוכת התורה",
+    "Acharonim",
+    195,
+    0
+   ],
+   "Chatam Sofer": [
+    "חתם סופר",
+    "Acharonim",
+    1306,
+    6
+   ],
+   "Chomat Anakh": [
+    "חומת אנך",
+    "Acharonim",
+    25,
+    25
+   ],
+   "Divrei David on Rashi": [
+    "דברי דוד על רש״י",
+    "Acharonim",
+    1677,
+    10
+   ],
+   "Em LaMikra": [
+    "אם למקרא",
+    "Acharonim",
+    1165,
+    78
+   ],
+   "Gur Aryeh": [
+    "גור אריה",
+    "Acharonim",
+    4720,
+    56
+   ],
+   "HaKtav VeHaKabalah": [
+    "הכתב והקבלה",
+    "Acharonim",
+    2911,
+    81
+   ],
+   "Haamek Davar": [
+    "העמק דבר",
+    "Acharonim",
+    7895,
+    550
+   ],
+   "Harchev Davar": [
+    "הרחב דבר",
+    "Acharonim",
+    358,
+    4
+   ],
+   "Levush HaOrah": [
+    "לבוש האורה",
+    "Acharonim",
+    668,
+    0
+   ],
+   "Malbim": [
+    "מלבי\"ם",
+    "Acharonim",
+    19998,
+    4481
+   ],
+   "Maskil LeDavid": [
+    "משכיל לדוד",
+    "Acharonim",
+    2748,
+    0
+   ],
+   "Mechokekei Yehudah; Karnei Ohr": [
+    "מחוקקי יהודה קרני אור",
+    "Acharonim",
+    2410,
+    0
+   ],
+   "Mechokekei Yehudah; Yahel Ohr": [
+    "מחוקקי יהודה יהל אור",
+    "Acharonim",
+    11072,
+    0
+   ],
+   "Megalleh Amukkot": [
+    "מגלה עמוקות",
+    "Acharonim",
+    272,
+    0
+   ],
+   "Meshekh Chokhmah": [
+    "משך חכמה",
+    "Acharonim",
+    1025,
+    13
+   ],
+   "Minei Targuma": [
+    "מיני תרגומא",
+    "Acharonim",
+    325,
+    1
+   ],
+   "Mizrachi": [
+    "מזרחי",
+    "Acharonim",
+    5297,
+    12
+   ],
+   "Nachal Kedumim": [
+    "נחל קדומים",
+    "Acharonim",
+    677,
+    2
+   ],
+   "Nachalat Ya'akov": [
+    "נחלת יעקב",
+    "Acharonim",
+    312,
+    0
+   ],
+   "Netinah LaGer": [
+    "נתינה לגר",
+    "Acharonim",
+    1743,
+    5
+   ],
+   "Ohev Ger": [
+    "אוהב גר",
+    "Acharonim",
+    430,
+    1
+   ],
+   "Penei David": [
+    "פני דוד",
+    "Acharonim",
+    2192,
+    10
+   ],
+   "Rav Hirsch": [
+    "רש\"ר הירש",
+    "Acharonim",
+    7528,
+    7528
+   ],
+   "Reggio": [
+    "ביאור יש\"ר",
+    "Acharonim",
+    10260,
+    9
+   ],
+   "Shadal": [
+    "שד\"ל",
+    "Acharonim",
+    5781,
+    157
+   ],
+   "Siftei Kohen": [
+    "שפתי כהן",
+    "Acharonim",
+    4860,
+    0
+   ],
+   "Tevat Gome": [
+    "תיבת גמא",
+    "Acharonim",
+    185,
+    0
+   ],
+   "Torah Temimah": [
+    "תורה תמימה",
+    "Acharonim",
+    12310,
+    33
+   ],
+   "Tze'enah Ure'enah": [
+    "צאינה וראינה",
+    "Acharonim",
+    4762,
+    4762
+   ],
+   "Yeriot Shlomo": [
+    "יריעות שלמה",
+    "Acharonim",
+    606,
+    0
+   ],
+   "Birkat Asher": [
+    "ברכת אשר",
+    "Modern",
+    7779,
+    9
+   ],
+   "Cassuto": [
+    "קאסוטו",
+    "Modern",
+    36,
+    36
+   ],
+   "Chibbah Yeteirah": [
+    "קונטרס חיבה יתירה",
+    "Modern",
+    695,
+    4
+   ],
+   "The Torah; A Women's Commentary": [
+    "התורה: פירושן של נשים",
+    "Modern",
+    4182,
+    4182
+   ],
+   "Ibn Ezra HaKatzar": [
+    "אבן עזרא על שמות; פירוש הקצר",
+    "Rishonim",
+    1095,
+    0
+   ],
+   "Paaneach Raza": [
+    "פענח רזא",
+    "Rishonim",
+    1,
+    1
+   ],
+   "Malbim Ayelet HaShachar": [
+    "אילת השחר (מלבי\"ם)",
+    "Acharonim",
+    5374,
+    5374
+   ],
+   "David Zvi Hoffmann": [
+    "פירושי רד\"צ הופמן",
+    "Modern",
+    6,
+    6
+   ],
+   "Ahavat Yehonatan": [
+    "אהבת יהונתן",
+    "Acharonim",
+    802,
+    1
+   ],
+   "Metzudat David": [
+    "מצודת דוד",
+    "Acharonim",
+    28841,
+    430
+   ],
+   "Metzudat Zion": [
+    "מצודת ציון",
+    "Acharonim",
+    17996,
+    142
+   ],
+   "Rishon LeTzion": [
+    "ראשון לציון",
+    "Acharonim",
+    126,
+    0
+   ],
+   "Tzaverei Shalal": [
+    "צוארי שלל",
+    "Acharonim",
+    294,
+    0
+   ],
+   "Nachal Sorek": [
+    "נחל שורק",
+    "Acharonim",
+    169,
+    1
+   ],
+   "From David to Destruction": [
+    "מדוד ועד לחורבן",
+    "Modern",
+    93,
+    93
+   ],
+   "Malbim Beur Hamilot": [
+    "מלבי\"ם באור המילות",
+    "Acharonim",
+    5033,
+    10
+   ],
+   "Aramaic Targum": [
+    "תרגום",
+    "Targum",
+    7022,
+    511
+   ],
+   "Meiri": [
+    "מאירי",
+    "Rishonim",
+    2363,
+    0
+   ],
+   "Romemot El": [
+    "רוממות אל",
+    "Acharonim",
+    3364,
+    0
+   ],
+   "Rav Peninim": [
+    "רב פנינים",
+    "Acharonim",
+    1702,
+    1
+   ],
+   "Chelkat Mechokek": [
+    "חלקת מחוקק",
+    "Acharonim",
+    1282,
+    0
+   ],
+   "Ezra ben Solomon": [
+    "עזרא בן שלמה",
+    "Rishonim",
+    262,
+    262
+   ],
+   "Nachal Eshkol": [
+    "נחל אשכול",
+    "Acharonim",
+    236,
+    11
+   ],
+   "Shoshanat HaAmakim": [
+    "שושנת העמקים",
+    "Acharonim",
+    113,
+    0
+   ],
+   "Eshkol HaKofer": [
+    "אשכול הכופר",
+    "Rishonim",
+    92,
+    0
+   ],
+   "Einei Moshe": [
+    "עיני משה",
+    "Acharonim",
+    154,
+    0
+   ],
+   "Iggeret Shmuel": [
+    "אגרת שמואל",
+    "Acharonim",
+    557,
+    0
+   ],
+   "Alon Bakhut": [
+    "אלון בכות",
+    "Acharonim",
+    7,
+    7
+   ],
+   "Devarim Nichumim": [
+    "דברים ניחומים",
+    "Acharonim",
+    137,
+    2
+   ],
+   "Lechem Dim'ah": [
+    "לחם דמעה",
+    "Acharonim",
+    725,
+    0
+   ],
+   "Palgei Mayim": [
+    "פלגי מים",
+    "Acharonim",
+    226,
+    5
+   ],
+   "Devarim Tovim": [
+    "דברים טובים",
+    "Acharonim",
+    82,
+    0
+   ],
+   "Ta'alumot Chokhmah": [
+    "תעלומות חכמה",
+    "Acharonim",
+    346,
+    0
+   ],
+   "Bruce Heitler": [
+    "ברוס הייטלר",
+    "Modern",
+    48,
+    48
+   ],
+   "Targum Sheni": [
+    "תרגום שני",
+    "Targum",
+    7,
+    7
+   ],
+   "Immanuel of Rome": [
+    "עמנואל הרומי",
+    "Rishonim",
+    330,
+    0
+   ],
+   "Joseph ibn Yahya": [
+    "יוסף אבן יחיא",
+    "Rishonim",
+    635,
+    1
+   ],
+   "Second Version of Ibn Ezra": [
+    "אבן עזרא מהדורא תניינא",
+    "Rishonim",
+    336,
+    0
+   ],
+   "Shelom Esther": [
+    "שלום אסתר",
+    "Rishonim",
+    147,
+    0
+   ],
+   "Masat Moshe": [
+    "משאת משה",
+    "Acharonim",
+    116,
+    3
+   ],
+   "Megillat Setarim": [
+    "מגילת סתרים",
+    "Acharonim",
+    89,
+    3
+   ],
+   "Mekhir Yayin": [
+    "מחיר יין",
+    "Acharonim",
+    138,
+    1
+   ],
+   "Ohr Chadash": [
+    "אור חדש",
+    "Acharonim",
+    844,
+    5
+   ],
+   "Yesha Elohim": [
+    "ישע אלהים",
+    "Acharonim",
+    182,
+    0
+   ],
+   "Chavatzelet HaSharon": [
+    "חבצלת השרון",
+    "Acharonim",
+    334,
+    0
+   ]
+  },
+  "Midrash": {
+   "Matnot Kehunah": [
+    "מתנות כהונה",
+    "Acharonim",
+    20492,
+    0
+   ],
+   "Etz Yosef": [
+    "עץ יוסף",
+    "Acharonim",
+    33617,
+    0
+   ],
+   "Maharzu": [
+    "מהרז\"ו",
+    "Acharonim",
+    18463,
+    0
+   ]
+  }
+ }
 }

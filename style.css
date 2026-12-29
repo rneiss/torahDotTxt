@@ -92,3 +92,9 @@ main > h2 { font-size: 1.1rem; margin: 1.5rem 0 .3rem; }
 
 /* Diagrams are black lines, so they need a light background in dark mode too. */
 img { max-width: 100%; height: auto; background: #fff; vertical-align: middle; }
+table { border-collapse: collapse; }
+th, td { padding: .2rem 1.5rem .2rem 0; text-align: start; font-weight: normal; vertical-align: baseline; }
+thead th { color: var(--muted); font-size: .9rem; }
+tr > :not(:first-child) { text-align: end; font-variant-numeric: lining-nums tabular-nums; }
+tbody tr { border-top: 1px solid var(--line); }
+@media (max-width: 30rem) { tr > :nth-child(3) { display: none; } }  /* the share is enough on a phone */

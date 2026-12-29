@@ -478,7 +478,7 @@ def footer(root):
     return f"""<footer>
 <p><a href="{root}about.html">{label("About", "אודות")}</a></p>
 <p>{label("Texts from", "הטקסטים מאתר")} <a href="https://www.sefaria.org/">{label("Sefaria", "ספריא")}</a>.
-<a href="{root}credits.html">{label("Versions and licenses", "מהדורות ורישיונות")}</a>.</p>
+<a href="{root}credits.html">{label("Versions and licenses", "מהדורות ורישיונות")}</a>. <a href="{root}translations.html">{label("Translations", "תרגומים")}</a>.</p>
 <p>{last_updated()}</p>
 </footer>"""
 
@@ -797,7 +797,11 @@ def build_book(book, site, allowed, connected):
           page(book["title"], f'<h1>{book["title"]} <span lang="he" dir="rtl">{book["he_title"]}</span></h1>\n{page_list(book, pages, verses)}', 1, site))
     big, chapter = max(sizes)
     print(f"{book['title']}: {len(pages)} {words['pages'].lower()}, {sum(s for s, _ in sizes) / 1e6:.1f} MB, largest is {called(chapter)[0]} at {big / 1e6:.2f} MB")
-    return credits([(book["title"], base), *((c["name"], t) for c, t in texts)])
+    counts = {}  # {commentary: (Hebrew name, group, comments, how many have English)}
+    for c, t in texts:
+        he, en = ({(at, key) for at, some in t[lang].items() if at in base["he"] or at in base["en"] for key in some} for lang in ("he", "en"))
+        counts[c["name"]] = he_names[c["name"]], c["group"], len(he | en), len(en)
+    return credits([(book["title"], base), *((c["name"], t) for c, t in texts)]), counts
 
 
 def page_list(book, pages, verses):
@@ -869,29 +873,60 @@ def contents():
         for section, he_section in SECTIONS.items():
             # Under the heading Mishnah, "Mishnah Berakhot" is just "Berakhot".
             rows = "".join(f'<li><a href="{base}{b["slug"]}/index.html">{b["title"].removeprefix(collection + " ")} '
-                           f'<span lang="he" dir="rtl">{b["he_title"].removeprefix(he_collection + " ")}</span></a>{f" <small>{b['note']}</small>" if "note" in b else ""}</li>'
+                           f'<span lang="he" dir="rtl">{b["he_title"].removeprefix(he_collection + " ")}</span></a></li>'
                            for base, b in books if b["section"] == section)
             if rows:
                 out.append(f'<details class="section"><summary><h3>{section} <span lang="he" dir="rtl">{he_section}</span></h3></summary>\n<ul>{rows}</ul>\n</details>')
     return "\n".join(out)
 
 
-def all_credits(used):
-    """The credits page, covering both sites. Each build records its own list in credits.json, kept
-    in its repo, because the other site is built without this one's texts."""
-    used = {collection: list(dict.fromkeys(rows)) for collection, rows in used.items()}
+def all_credits(used, translated, commentaries):
+    """The credits page and the counts of translated passages, covering both sites. Each build records its own
+    in credits.json, kept in its repo, because the other site is built without this one's texts."""
+    used = {collection: list(dict.fromkeys(rows)) for collection, rows in used.items()} | {"translated": translated, "commentaries": commentaries}
     (SITE / "credits.json").write_text(json.dumps(used, ensure_ascii=False, indent=1) + "\n")
     if OTHER:
         file = SITE / CONFIG["companion"] / "credits.json"
         if file.exists():
-            used |= json.loads(file.read_text())
+            theirs = json.loads(file.read_text())
+            translated = translated | theirs.pop("translated", {})
+            commentaries = commentaries | theirs.pop("commentaries", {})
+            used |= theirs
         else:
             print(f"  {file} is missing, so the credits cover only this site. Build the other one first.")
     lists = "\n".join(f'<h2>{name} <span lang="he" dir="rtl">{he_name}</span></h2>\n<ul>' + "\n".join(used[name]) + "</ul>"
                       for name, he_name in COLLECTIONS.items() if name in used)
     return ("<h1>Versions and licenses</h1>\n<p>All texts come from the Sefaria export. Footnotes were moved below each passage, "
             "and some commentaries combine more than one translation. Texts marked CC-BY-NC may not be used commercially.</p>\n"
-            '<p>The Hebrew font is Taamey Frank CLM by Yoram Gnat (<a href="fonts/LICENSE.txt">GPL with font exception</a>).</p>\n' + lists)
+            '<p>The Hebrew font is Taamey Frank CLM by Yoram Gnat (<a href="fonts/LICENSE.txt">GPL with font exception</a>).</p>\n' + lists), translated, commentaries
+
+
+def translations(translated, commentaries):
+    """A page showing how much of every book and commentary is in English."""
+    def table(kind, unit, rows):
+        out = [f'<table>\n<thead><tr><th scope="col">{kind}</th><th scope="col">{unit}</th><th scope="col">Translated</th><th scope="col">Share</th></tr></thead>\n<tbody>']
+        for name, total, done in rows:
+            share = "100%" if done == total else "under 1%" if 0 < done * 100 < total else f"{done * 100 // total}%"
+            out.append(f'<tr><th scope="row">{name}</th><td>{total:,}</td><td>{done:,}</td><td>{share}</td></tr>')
+        return "\n".join(out) + "\n</tbody>\n</table>"
+
+    out = ["<h1>Translations</h1>\n<p>How much of each book and commentary has an English translation here. A passage is a verse, a mishnah or a paragraph, "
+           "and counts as translated if it has any English. In the Talmud, only the closing lines of chapters are untranslated. "
+           "Each commentary is counted over all the books of its collection.</p>"]
+    for collection, he_collection in COLLECTIONS.items():
+        rows = []
+        for config, base in ((CONFIG, ""), (OTHER, OTHER and OTHER["site_url"])):
+            for b in config["books"] if config else ():
+                if b.get("collection", config["name"]) == collection and b["title"] in translated:
+                    rows.append((f'<a href="{base}{b["slug"]}/index.html">{b["title"].removeprefix(collection + " ")} '
+                                 f'<span lang="he" dir="rtl">{b["he_title"].removeprefix(he_collection + " ")}</span></a>', *translated[b["title"]]))
+        if rows:
+            out.append(f'<h2>{collection} <span lang="he" dir="rtl">{he_collection}</span></h2>\n' + table("Book", "Passages", rows))
+        notes = sorted(((name, *row) for name, row in commentaries.get(collection, {}).items() if row[2]), key=lambda c: list(GROUPS).index(c[2]))
+        if notes:
+            out.append(f'<details class="section"><summary><h3>Commentaries on {collection} ({len(notes)})</h3></summary>\n' + table("Commentary", "Comments", [
+                (f'{escape(name)} <span lang="he" dir="rtl">{escape(he_name, quote=False)}</span>', total, done) for name, he_name, _, total, done in notes]) + "\n</details>")
+    return "\n".join(out)
 
 
 def share_verses(verses):
@@ -909,20 +944,28 @@ def main():
     config = CONFIG
     site = config["site_title"]
     shutil.rmtree(DIST, ignore_errors=True)
-    used = {}
+    used, translated, commentaries = {}, {}, {}
     for book in config["books"]:
-        VERSES[book["title"]] = book["slug"], set(load(book, book, config["allowed_licenses"])["he"]), book["numbering"]
+        base = load(book, book, config["allowed_licenses"])
+        VERSES[book["title"]] = book["slug"], set(base["he"]), book["numbering"]
+        translated[book["title"]] = len(base["he"].keys() | base["en"].keys()), len(base["en"])
     connected = connections()
     with ProcessPoolExecutor(5, initializer=share_verses, initargs=(VERSES,)) as pool:
         jobs = [pool.submit(run_book, book, site, config["allowed_licenses"], connected.get(book["title"], {})) for book in config["books"]]
         for book, job in zip(config["books"], jobs):
-            rows, plain, tags = job.result()
-            used.setdefault(book.get("collection", config["name"]), []).extend(rows)
+            (rows, counts), plain, tags = job.result()
+            collection = book.get("collection", config["name"])
+            used.setdefault(collection, []).extend(rows)
+            for name, (he_name, group, total, done) in counts.items():
+                before = commentaries.setdefault(collection, {}).get(name, (he_name, group, 0, 0))
+                commentaries[collection][name] = *before[:2], before[2] + total, before[3] + done
             unlinked.update(plain)
             dropped.update(tags)
     write(DIST / "index.html", page(site, f'<h1>{escape(site)}</h1>\n<p class="tagline">{escape(config["tagline"])}</p>\n{contents()}', 0, site))
     write(DIST / "about.html", page("About", (CODE / "about.html").read_text(), 0, site))
-    write(DIST / "credits.html", page("Versions and licenses", all_credits(used), 0, site))
+    credits_page, translated, commentaries = all_credits(used, translated, commentaries)
+    write(DIST / "credits.html", page("Versions and licenses", credits_page, 0, site))
+    write(DIST / "translations.html", page("Translations", translations(translated, commentaries), 0, site))
     # Browsers wait for the stylesheet before drawing a page, so a font inside it cannot arrive late.
     style = re.sub(r"fonts/(TaameyFrankCLM-(?:Medium|Bold)\.woff2)", lambda m: "data:font/woff2;base64," + base64.b64encode(
         (CODE / m[0]).read_bytes()).decode(), (CODE / "style.css").read_text())
