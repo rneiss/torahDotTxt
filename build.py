@@ -549,7 +549,7 @@ SECTIONS = {"Torah": "תורה", "Prophets": "נביאים", "Writings": "כתו
             "Early Works": "ספרים מוקדמים", "Chabad": "חב״ד", "Breslov": "ברסלב", "Izhbitz": "איזביצא",
             "R' Tzadok HaKohen": "ר׳ צדוק הכהן", "Piaseczno Rebbe": "האדמו״ר מפיאסצנה", "Other Works": "ספרים נוספים"}  # headings on the home page
 # The home page's main headings, in order. A book belongs to its site's, unless its file has a `collection`.
-COLLECTIONS = {"Tanakh": "תנ״ך", "Midrash": "מדרש", "Mishnah": "משנה", "Talmud": "תלמוד", "Chasidut": "חסידות"}
+COLLECTIONS = {"Tanakh": "תנ״ך", "Midrash": "מדרש", "Mishnah": "משנה", "Talmud": "תלמוד", "Chasidus": "חסידות"}
 GROUPS = {"Targum": "תרגום", "Rishonim": "ראשונים", "Acharonim": "אחרונים", "Modern": "מודרניים"}
 
 
