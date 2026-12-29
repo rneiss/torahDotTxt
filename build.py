@@ -828,7 +828,8 @@ def all_credits(used):
     lists = "\n".join(f'<h2>{name} <span lang="he" dir="rtl">{he_name}</span></h2>\n<ul>' + "\n".join(used[name]) + "</ul>"
                       for name, he_name in COLLECTIONS.items() if name in used)
     return ("<h1>Versions and licenses</h1>\n<p>All texts come from the Sefaria export. Footnotes were moved below each passage, "
-            "and some commentaries combine more than one translation. Texts marked CC-BY-NC may not be used commercially.</p>\n" + lists)
+            "and some commentaries combine more than one translation. Texts marked CC-BY-NC may not be used commercially.</p>\n"
+            '<p>The Hebrew font is Taamey Frank CLM by Yoram Gnat (<a href="fonts/LICENSE.txt">GPL with font exception</a>).</p>\n' + lists)
 
 
 def share_verses(verses):
@@ -860,8 +861,13 @@ def main():
     write(DIST / "index.html", page(site, f'<h1>{escape(site)}</h1>\n<p class="tagline">{escape(config["tagline"])}</p>\n{contents()}', 0, site))
     write(DIST / "about.html", page("About", (CODE / "about.html").read_text(), 0, site))
     write(DIST / "credits.html", page("Versions and licenses", all_credits(used), 0, site))
-    for name in ("style.css", "preview.png", "icon.png"):
+    # Browsers wait for the stylesheet before drawing a page, so a font inside it cannot arrive late.
+    style = re.sub(r"fonts/(TaameyFrankCLM-(?:Medium|Bold)\.woff2)", lambda m: "data:font/woff2;base64," + base64.b64encode(
+        (CODE / m[0]).read_bytes()).decode(), (CODE / "style.css").read_text())
+    (DIST / "style.css").write_text(style)
+    for name in ("preview.png", "icon.png"):
         shutil.copy(CODE / name, DIST)
+    shutil.copytree(CODE / "fonts", DIST / "fonts")
     (DIST / ".nojekyll").touch()
     if unlinked:
         print("  references left as plain text:", dict(unlinked))

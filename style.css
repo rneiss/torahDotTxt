@@ -1,9 +1,16 @@
+/* The Hebrew font, for everything but Latin letters. build.py puts the upright
+   ones inside this file, so that text is never drawn before its font arrives. */
+@font-face { font-family: "Taamey Frank"; src: url("fonts/TaameyFrankCLM-Medium.woff2") format("woff2"); font-weight: normal; font-style: normal; font-display: swap; unicode-range: U+0-40, U+5B-60, U+7B-FB4F; }
+@font-face { font-family: "Taamey Frank"; src: url("fonts/TaameyFrankCLM-Bold.woff2") format("woff2"); font-weight: bold; font-style: normal; font-display: swap; unicode-range: U+0-40, U+5B-60, U+7B-FB4F; }
+@font-face { font-family: "Taamey Frank"; src: url("fonts/TaameyFrankCLM-MediumOblique.woff2") format("woff2"); font-weight: normal; font-style: italic; font-display: swap; unicode-range: U+0-40, U+5B-60, U+7B-FB4F; }
+@font-face { font-family: "Taamey Frank"; src: url("fonts/TaameyFrankCLM-BoldOblique.woff2") format("woff2"); font-weight: bold; font-style: italic; font-display: swap; unicode-range: U+0-40, U+5B-60, U+7B-FB4F; }
+
 :root { color-scheme: light dark; --line: light-dark(#d8d4cc, #444); --muted: light-dark(#666, #aaa); }
 /* Keeps linked and focused items out from under the sticky language toggle. */
 html { scroll-padding-top: 3.5rem; }
 body { max-width: 44rem; margin: 0 auto; padding: 1rem; font: 1.05rem/1.6 Georgia, serif; overflow-wrap: break-word; }
-[dir="rtl"] { font-family: "SBL Hebrew", "Ezra SIL", "Taamey Frank CLM", "Noto Serif Hebrew", "Times New Roman", serif; }
-p.he { font-size: 1.3em; line-height: 1.8; }
+[dir="rtl"] { font-family: "Taamey Frank", "Times New Roman", serif; }
+p.he { font-size: 1.45em; line-height: 1.8; }
 p { margin: .4rem 0; }
 /* Firefox gives li "text-align: match-parent", which would pin Hebrew inside it to the left. */
 li { text-align: start; }

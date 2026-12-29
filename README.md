@@ -26,6 +26,7 @@ To make links between the two sites open your own copies, use `python3 build.py 
   - A midrash has `numbering = "midrash"` and gets a page for each chapter or named section. `divisions = "Parasha"` makes a page for each parashah instead, `sections = true` lists the parts of each page on the book's own page, and `page`, `pages`, `he_pages` and so on change what pages are called.
 - `about.html`: the About page
 - `style.css`: all styling, including the Hebrew/English switch
+- `fonts/`: the Hebrew font, Taamey Frank CLM, with its license
 
 ## Texts and licenses
 
