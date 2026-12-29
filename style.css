@@ -73,6 +73,15 @@ body:has(#show-he:checked) :is(.commentary summary, .connections summary, .conne
   .both > p.en { grid-area: 1 / 2; }
 }
 
+/* Verse numbers: centered above the two languages, but at the start of the text when only one shows. */
+body:has(#show-both:checked) .verses h2 { text-align: center; }
+body:has(#show-he:checked) .verses > li > :is(h2, .pair),
+body:has(#show-en:checked) .verses > li > :is(h2, .pair) { display: inline; }
+body:has(#show-he:checked) .verses > li > .pair > p.he,
+body:has(#show-en:checked) .verses > li > .pair > p.en { display: inline; }
+body:not(:has(#show-both:checked)) .verses h2 { margin-inline-end: .35rem; }
+body:not(:has(#show-both:checked)) .verses > li > :is(.pair, .n-en) + details { margin-top: .4rem; }
+
 /* Copying: skip collapsed blocks (Firefox copies their hidden line breaks), headings and footnote letters. */
 .vh, details:not([open]), .verses h2, .verses h3, .footnote-marker { -webkit-user-select: none; user-select: none; }
 

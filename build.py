@@ -477,15 +477,14 @@ def footer(root):
     """The footer on every page. `root` is the relative path to the home page's folder."""
     return f"""<footer>
 <p><a href="{root}about.html">{label("About", "אודות")}</a></p>
-<p>{label("Texts from", "הטקסטים מאתר")} <a href="https://www.sefaria.org/">{label("Sefaria", "ספריא")}</a>.
-<a href="{root}credits.html">{label("Versions and licenses", "מהדורות ורישיונות")}</a>. <a href="{root}translations.html">{label("Translations", "תרגומים")}</a>.</p>
+<p><a href="{root}credits.html">{label("Text versions and licenses", "מהדורות ורישיונות")}</a>. <a href="{root}translations.html">{label("Translation Coverage", "תרגומים")}</a>.</p>
 <p>{last_updated()}</p>
 </footer>"""
 
 
 def preview(title):
     """What apps show when someone shares a link, and the browser tab's icon."""
-    tagline = escape(CONFIG["tagline"])
+    tagline = escape(CONFIG["tagline"].replace("\n", " "))
     return f"""<meta name="description" content="{tagline}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{escape(CONFIG["site_title"])}">
@@ -961,7 +960,7 @@ def main():
                 commentaries[collection][name] = *before[:2], before[2] + total, before[3] + done
             unlinked.update(plain)
             dropped.update(tags)
-    write(DIST / "index.html", page(site, f'<h1>{escape(site)}</h1>\n<p class="tagline">{escape(config["tagline"])}</p>\n{contents()}', 0, site))
+    write(DIST / "index.html", page(site, f'<h1>{escape(site)}</h1>\n<p class="tagline">{escape(config["tagline"]).replace(chr(10), "<br><br>")}</p>\n{contents()}', 0, site))
     write(DIST / "about.html", page("About", (CODE / "about.html").read_text(), 0, site))
     credits_page, translated, commentaries = all_credits(used, translated, commentaries)
     write(DIST / "credits.html", page("Versions and licenses", credits_page, 0, site))
