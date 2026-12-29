@@ -75,12 +75,31 @@ body:has(#show-he:checked) :is(.commentary summary, .connections summary, .conne
 
 /* Verse numbers: centered above the two languages, but at the start of the text when only one shows. */
 body:has(#show-both:checked) .verses h2 { text-align: center; }
-body:has(#show-he:checked) .verses > li > :is(h2, .pair),
-body:has(#show-en:checked) .verses > li > :is(h2, .pair) { display: inline; }
+body:has(#show-he:checked) .verses > li > :is(h2:not(.reading), .pair),
+body:has(#show-en:checked) .verses > li > :is(h2:not(.reading), .pair) { display: inline; }
 body:has(#show-he:checked) .verses > li > .pair > p.he,
 body:has(#show-en:checked) .verses > li > .pair > p.en { display: inline; }
 body:not(:has(#show-both:checked)) .verses h2 { margin-inline-end: .35rem; }
 body:not(:has(#show-both:checked)) .verses > li > :is(.pair, .n-en) + details { margin-top: .4rem; }
+
+/* Where a parashah or aliyah starts, above the verse number */
+.verses .reading { margin-bottom: .5rem; font-style: italic; font-weight: normal; }
+.verses .reading .t-he { font-style: normal; }
+.parshiot { list-style: none; padding: 0; }
+.verses .reading:has(+ .reading) { margin-bottom: 0; }
+
+/* The page of parshiot: a row for each, with its name on one side and its readings on the other */
+.parshiot > li { border-top: 1px solid var(--line); padding: .7rem 0; }
+.parshiot h3 { font-size: 1.1rem; margin: 0; }
+.parshiot dl { display: grid; grid-template-columns: 5rem 1fr; margin: 0; font-size: .95rem; }
+.parshiot dt, .range { color: var(--muted); }
+.parshiot dd, .parshiot ol { margin: 0; }
+.parshiot dd a { white-space: nowrap; }
+.range { font-size: .9rem; font-weight: normal; margin-inline-start: .5rem; }
+@media (min-width: 38rem) {
+  .parshiot > li { display: grid; grid-template-columns: 15rem 1fr; column-gap: 1.5rem; }
+  .range { display: block; margin: 0; }
+}
 
 /* Copying: skip collapsed blocks (Firefox copies their hidden line breaks), headings and footnote letters. */
 .vh, details:not([open]), .verses h2, .verses h3, .footnote-marker { -webkit-user-select: none; user-select: none; }

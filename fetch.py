@@ -172,7 +172,7 @@ def main():
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(lambda j: download(j[1], j[0], refresh), jobs.items()))
         list(pool.map(lambda b: download(LINKS + "schemas/" + b["title"].replace(" ", "_") + ".json", schema_path(b["slug"]), refresh),
-                      [b for b in books if b["numbering"] == "daf"] + [b for b in books + others if b["numbering"] == "midrash"]))
+                      [b for b in books if b["numbering"] == "daf" or b["section"] == "Torah"] + [b for b in books + others if b["numbering"] == "midrash"]))
         list(pool.map(download_image, {url for path in own for url in IMAGE.findall(path.read_text())}))
     linked = [b for b in books if any(c.get("placement") == "links" for c in b["commentaries"])]
     fetch_links(linked, {b["title"] for b in books + others}, refresh)

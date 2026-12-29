@@ -3,7 +3,7 @@
 
 Run it from the folder of the site to build, as with fetch.py.
 """
-import base64, json, re, shutil, sys
+import base64, json, re, shutil, sys, tomllib
 from bisect import bisect_left, bisect_right
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
@@ -708,6 +708,99 @@ def connection_group(name, books):
     return f'<h3>{label(name, COLLECTIONS[name])} ({sum(map(len, books))})</h3><ul role="list">{rows}</ul>'
 
 
+ALIYOT = (("First", "ראשון"), ("Second", "שני"), ("Third", "שלישי"), ("Fourth", "רביעי"), ("Fifth", "חמישי"), ("Sixth", "שישי"), ("Seventh", "שביעי"))
+CUSTOMS = {"ashkenazi": ("Ashkenazi", "לאשכנזים"), "sephardi": ("Sephardi", "לספרדים")}
+
+
+def parshiot(book):
+    """The parshiot of a book of the Torah: [(name, Hebrew name, last verse, [where each aliyah starts])]."""
+    if book["section"] != "Torah":
+        return []
+    found = []
+    for node in json.loads(schema_path(book["slug"]).read_text())["alts"]["Parasha"]["nodes"]:
+        starts = [tuple(map(int, re.search(r"(\d+):(\d+)", ref).groups())) for ref in node["refs"]]
+        chapter, verse = re.search(r"(?:(\d+):)?(\d+)$", node["wholeRef"]).groups()  # "6:9-11:32", or "31:1-30" within a chapter
+        last = int(chapter or starts[0][0]), int(verse)
+        if len(starts) != len(ALIYOT) or sorted(starts) != starts or last < starts[-1]:
+            sys.exit(f"{book['title']}: unexpected aliyot in {node['title']}")
+        found.append((node["title"], node["heTitle"], last, starts))
+    return found
+
+
+@cache
+def haftarot():
+    """The haftarah of every parashah: {name: {custom: [(book, first verse, last verse)]}}."""
+    found = {}
+    for name, customs in tomllib.loads((CODE / "haftarot.toml").read_text()).items():
+        for custom, refs in customs.items():
+            for ref in refs:
+                title, *numbers = re.fullmatch(r"(.+) (\d+):(\d+)-(\d+):(\d+)", ref).groups()
+                a, b, c, d = map(int, numbers)
+                if not {(a, b), (c, d)} <= VERSES[title][1]:
+                    sys.exit(f"haftarot.toml: {ref} does not exist")
+                found.setdefault(name, {}).setdefault(custom, []).append((title, (a, b), (c, d)))
+    return found
+
+
+def span(first, last, number=str):
+    """A range of verses, such as 54:1–55:5, 54:1–10 or 3:4."""
+    start, end = (":".join(map(number, at)) for at in (first, last))
+    return start if first == last else f"{start}–{number(last[1]) if first[0] == last[0] else end}"
+
+
+def readings_in(book):
+    """The parshiot, aliyot and haftarot that start in this book: {verse: [(English, Hebrew)]}."""
+    found = {}
+    for name, he_name, _, starts in parshiot(book):
+        for i, start in enumerate(starts):
+            en, he = ALIYOT[i][0] + " aliyah", ALIYOT[i][1]
+            if i == 0:
+                en, he = f"Parashat {escape(name, quote=False)} · {en}", f"פרשת {he_name} · {he}"
+            found.setdefault(start, []).append((en, he))
+    if book["section"] != "Prophets":
+        return found
+    he_names = {name: he_name for b in CONFIG["books"] for name, he_name, *_ in parshiot(b)}
+    for name, customs in haftarot().items():
+        for custom, parts in customs.items():
+            for i, (title, first, _) in enumerate(parts):
+                if title != book["title"]:
+                    continue
+                en, he = f"Haftarah of {escape(name, quote=False)}", f"הפטרת {he_names[name]}"
+                if len(customs) > 1:
+                    en, he = f"{en}, {CUSTOMS[custom][0]}", f"{he}, {CUSTOMS[custom][1]}"
+                if i:
+                    en, he = f"{en}, continued", f"{he}, המשך"
+                shown = parts[i:i + 1] if i else parts  # the first part's marker gives the whole reading
+                en, he = (text + " · " + ", ".join(span(a, b, number) for _, a, b in shown) for text, number in ((en, str), (he, numeral)))
+                found.setdefault(first, []).append((en, he))
+    return found
+
+
+def parshiot_page():
+    """A page of links to every parashah, aliyah and haftarah."""
+    def haftarah(name):
+        customs, out = haftarot()[name], []
+        for custom, parts in customs.items():
+            links = ", ".join(f'<a href="{VERSES[title][0]}/{first[0]}/index.html#v{first[1]}">{"" if i else title + " "}{span(first, last)}</a>'
+                              for i, (title, first, last) in enumerate(parts))
+            out.append((f"{CUSTOMS[custom][0]} " if len(customs) > 1 else "") + links)
+        return " · ".join(out)
+
+    out = ["<h1>Parshiot and haftarot</h1>\n<p>The weekly Torah portions, with links to the start of each of the seven aliyot and to the haftarah. "
+           "Holidays, special Shabbatot and combined parshiot can have other readings.</p>"]
+    for book in CONFIG["books"]:
+        rows = []
+        for name, he_name, last, starts in parshiot(book):
+            to = [f'{book["slug"]}/{chapter}/index.html#v{verse}' for chapter, verse in starts]
+            links = " ".join(f'<li><a href="{url}" aria-label="{i}, {ordinal} aliyah of {escape(name)}">{i}</a></li>'
+                             for i, (url, (ordinal, _)) in enumerate(zip(to, ALIYOT), 1))
+            rows.append(f'<li><h3><a href="{to[0]}">{escape(name, quote=False)} <span lang="he" dir="rtl">{he_name}</span></a> '
+                        f'<span class="range">{starts[0][0]}:{starts[0][1]}–{last[0]}:{last[1]}</span></h3>\n<dl><dt>Aliyot</dt><dd><ol class="chapters" role="list">{links}</ol></dd>\n<dt>Haftarah</dt><dd>{haftarah(name)}</dd></dl></li>')
+        if rows:
+            out.append(f'<h2>{book["title"]} <span lang="he" dir="rtl">{book["he_title"]}</span></h2>\n<ul class="parshiot" role="list">\n' + "\n".join(rows) + "\n</ul>")
+    return "\n".join(out)
+
+
 def build_book(book, site, allowed, connected):
     global citing
     numbering, words = book["numbering"], {key: book.get(key, word) for key, word in WORDS[book["numbering"]].items()}
@@ -748,6 +841,9 @@ def build_book(book, site, allowed, connected):
         stray = [v for v in {*t["he"], *t["en"]} if v not in base["he"] and v not in base["en"]]
         if stray or t["unresolved"]:
             print(f"  {c['name']}: {len(stray)} places outside the book, {len(t['unresolved'])} unresolved refs {t['unresolved'][:3]}")
+    readings = readings_in(book)
+    if not all(v in verses.get(n, ()) for n, v in readings):
+        sys.exit(f"{book['title']}: a reading starts at a verse that does not exist")
     pages, sizes = sorted(verses), []
     for at_page, n in enumerate(pages):
         before, after = pages[at_page - 1] if at_page else 0, pages[at_page + 1] if at_page + 1 < len(pages) else 0
@@ -778,7 +874,8 @@ def build_book(book, site, allowed, connected):
             where = hidden(label(f", {words['part'].lower()} {number}", f", {words['he_part']} {he_number}"))
             # style.css counts the parts of a page, unless they have numbers of their own such as 1:3.
             shows = "" if number == str(v) else f' data-n="{number}" data-he="{he_number}"'
-            out.append(f'<li id="v{key}">\n<h2><a href="#v{key}"{shows}>{hidden(label(f"{words['part']} {number}", f"{words['he_part']} {he_number}"))}</a></h2>\n' + passage(he, en, f"v{key}", where=where) + ("" if en else '\n<p class="n-en">(Not translated)</p>'))
+            reading = "".join(f'<h2 class="reading">{label(*names)}</h2>\n' for names in readings.get(at, ()))
+            out.append(f'<li id="v{key}">\n{reading}<h2><a href="#v{key}"{shows}>{hidden(label(f"{words['part']} {number}", f"{words['he_part']} {he_number}"))}</a></h2>\n' + passage(he, en, f"v{key}", where=where) + ("" if en else '\n<p class="n-en">(Not translated)</p>'))
             if blocks:
                 out.append(f'<details class="commentary {only(hebrew, english)}"><summary>{label("Commentary", "מפרשים")} {count(shown, hebrew, english)}{where}</summary>\n'
                            + "\n".join(blocks) + "\n</details>")
@@ -875,7 +972,9 @@ def contents():
                            f'<span lang="he" dir="rtl">{b["he_title"].removeprefix(he_collection + " ")}</span></a></li>'
                            for base, b in books if b["section"] == section)
             if rows:
-                out.append(f'<details class="section"><summary><h3>{section} <span lang="he" dir="rtl">{he_section}</span></h3></summary>\n<ul>{rows}</ul>\n</details>')
+                more = "" if section != "Torah" else (f'\n<ul><li><a href="{books[0][0]}parshiot.html">Parshiot and haftarot '
+                                                      '<span lang="he" dir="rtl">פרשיות והפטרות</span></a></li></ul>')
+                out.append(f'<details class="section"><summary><h3>{section} <span lang="he" dir="rtl">{he_section}</span></h3></summary>\n<ul>{rows}</ul>{more}\n</details>')
     return "\n".join(out)
 
 
@@ -897,7 +996,8 @@ def all_credits(used, translated, commentaries):
                       for name, he_name in COLLECTIONS.items() if name in used)
     return ("<h1>Versions and licenses</h1>\n<p>All texts come from the Sefaria export. Footnotes were moved below each passage, "
             "and some commentaries combine more than one translation. Texts marked CC-BY-NC may not be used commercially.</p>\n"
-            '<p>The Hebrew font is Taamey Frank CLM by Yoram Gnat (<a href="fonts/LICENSE.txt">GPL with font exception</a>).</p>\n' + lists), translated, commentaries
+            '<p>The Hebrew font is Taamey Frank CLM by Yoram Gnat (<a href="fonts/LICENSE.txt">GPL with font exception</a>). '
+            'The list of haftarot is from <a href="https://github.com/hebcal/hebcal-leyning">Hebcal</a> (<a href="https://github.com/hebcal/hebcal-leyning/blob/main/LICENSE">BSD 2-Clause</a>).</p>\n' + lists), translated, commentaries
 
 
 def translations(translated, commentaries):
@@ -961,6 +1061,8 @@ def main():
             unlinked.update(plain)
             dropped.update(tags)
     write(DIST / "index.html", page(site, f'<h1>{escape(site)}</h1>\n<p class="tagline">{escape(config["tagline"]).replace(chr(10), "<br><br>")}</p>\n{contents()}', 0, site))
+    if any(book["section"] == "Torah" for book in config["books"]):
+        write(DIST / "parshiot.html", page("Parshiot and haftarot", parshiot_page(), 0, site))
     write(DIST / "about.html", page("About", (CODE / "about.html").read_text(), 0, site))
     credits_page, translated, commentaries = all_credits(used, translated, commentaries)
     write(DIST / "credits.html", page("Versions and licenses", credits_page, 0, site))
