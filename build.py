@@ -4,7 +4,7 @@
 Run it from the folder of the site to build, as with fetch.py.
 """
 import base64, json, re, shutil, sys
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date
@@ -13,7 +13,7 @@ from html import escape
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
-from fetch import CODE, SITE, UPDATED, cache_path, image_path, links_path, load_config, schema_path, versions
+from fetch import CODE, CONNECTIONS, SITE, UPDATED, cache_path, image_path, links_path, load_config, schema_path, title_of, versions
 
 DIST = SITE / "dist"
 CONFIG = load_config()
@@ -304,7 +304,7 @@ def layout(slug):
     """How a midrash, which may have named sections and any number of levels, becomes pages of numbered parts.
     A page is a chapter or a named section, or with `divisions` one of the book's divisions by parashah.
     Returns ({page number: page}, {path in the text: (page number, part number)})."""
-    book = next(b for b in CONFIG["books"] if b["slug"] == slug)
+    book = next(b for config in (CONFIG, OTHER) if config for b in config["books"] if b["slug"] == slug)
     trees = [json.loads(cache_path(book["title"], lang, pin).read_text())["text"] for lang in ("he", "en") for pin in versions(book, lang)]
     schema = json.loads(schema_path(slug).read_text())
     he_names, order = {}, {}
@@ -554,7 +554,110 @@ def commentator(name, he_name, he, en, verse, tongue):
             f'{inner}\n</details>'), bool(he), bool(en)
 
 
-def build_book(book, site, allowed):
+class Places:
+    """Finds the parts of one book that a Sefaria ref means, and names and addresses them."""
+
+    def __init__(self, book, base, verses):
+        self.book, self.base = book, base
+        self.midrash = layout(book["slug"])[0] if book["numbering"] == "midrash" else None
+        self.sections = {}  # names of sections -> [(numbers, (page, part))], in order
+        for path, at in (layout(book["slug"])[1] if self.midrash else {v: v for v in verses}).items():
+            names = ", ".join(x for x in path if isinstance(x, str))
+            self.sections.setdefault(names, []).append((tuple(x for x in path if isinstance(x, int)), at))
+        for section in self.sections.values():
+            section.sort()
+
+    def find(self, rest):
+        """The parts meant by what follows the title in a ref. Empty if it names a whole chapter
+        or page, more than LONGEST parts, or a place that does not exist."""
+        match = re.fullmatch(r"(?:, (.+?))? (\d+[ab]?(?::\d+)*)(?:-(\d+[ab]?(?::\d+)*))?", rest)
+        section = self.sections.get(match[1] or "") if match else None
+        if not section:
+            return []
+        start, end = ([unit_index(x, "daf") if x[-1] in "ab" else int(x) for x in part.split(":")] for part in (match[2], match[3] or match[2]))
+        if len(start) < min(2, len(section[0][0])) or (self.book["numbering"] == "daf") != (match[2].split(":")[0][-1] in "ab"):
+            return []
+        end = tuple(start[:len(start) - len(end)] + end)
+        first = bisect_left(section, tuple(start), key=lambda s: s[0])
+        last = bisect_right(section, end, key=lambda s: s[0][:len(end)])
+        return [at for _, at in section[first:last]] if last - first <= LONGEST else []
+
+    def number(self, at):
+        """English and Hebrew: "3:1", "83b:7" or "Noach 3:1"."""
+        n, v = at
+        if not self.midrash:
+            return f"{unit(n, self.book['numbering'])}:{v}", f"{he_unit(n, self.book['numbering'])}:{numeral(v)}"
+        page, part = self.midrash[n], self.midrash[n]["parts"][v]
+        if "divisions" in self.book:  # the parts' own numbers are complete
+            return part["en"], part["he"]
+        between = " " if page["named"] else ":"
+        return page["en"] + between + part["en"], page["he"] + between + part["he"]
+
+    def link(self, first, last, title):
+        """A link to the first part of a passage. `title` adds the book's name."""
+        n, v = first
+        en, he = self.number(first)
+        if last != first:
+            for i, text in enumerate(self.number(last)):
+                old = (en, he)[i]
+                same = old.rpartition(":")[0] == text.rpartition(":")[0]
+                text = f"{old}–{text.rpartition(':')[2] if same else text}"
+                en, he = (text, he) if i == 0 else (en, text)
+        if title:
+            collection = self.book["collection"]
+            comma = "," if self.midrash and self.midrash[n]["named"] and "divisions" not in self.book else ""
+            en = f'{self.book["title"].removeprefix(collection + " ")}{comma} {en}'
+            he = f'{self.book["he_title"].removeprefix(COLLECTIONS[collection] + " ")}{comma} {he}'
+        page, part = (self.midrash[n]["slug"], self.midrash[n]["parts"][v]["id"]) if self.midrash else (unit(n, self.book["numbering"]), v)
+        return f'<a href="{self.base}{self.book["slug"]}/{page}/index.html#v{part}">{label(escape(en, quote=False), escape(he, quote=False))}</a>'
+
+
+LONGEST = 10  # connections to longer passages are left out, as too broad to be useful
+
+
+def connections():
+    """Sefaria's links between books of the two sites: {title: {(page, part): (how many, html)}} for this site's books."""
+    places, own = {}, {b["title"] for b in CONFIG["books"]}
+    for collection in COLLECTIONS:  # so that connections are listed in the home page's order
+        for config in filter(None, (CONFIG, OTHER)):
+            for b in config["books"]:
+                if b.get("collection", config["name"]) == collection:
+                    verses = VERSES[b["title"]][1] if config is CONFIG else () if b["numbering"] == "midrash" else set(
+                        load(b, {**b, "en": []}, CONFIG["allowed_licenses"])["he"])
+                    places[b["title"]] = Places({**b, "collection": collection}, "../../" if config is CONFIG else config["site_url"], verses)
+    rank = {title: i for i, title in enumerate(places)}
+    found, used = {}, 0
+    links = json.loads(CONNECTIONS.read_text())["links"]
+    for pair in links:
+        ends = []
+        for ref in pair:
+            title = title_of(ref, places)
+            ends.append((title, places[title].find(ref[len(title):]) if title else []))
+        if not (ends[0][1] and ends[1][1]):
+            continue
+        used += 1
+        for (title, parts), (other, there) in (ends, ends[::-1]):
+            for at in parts if title in own else ():
+                if title != other or at not in there:
+                    found.setdefault(title, {}).setdefault(at, set()).add((rank[other], there[0], there[-1]))
+    print(f"Connections: {used} of {len(links)} links used; the rest are broad or lead nowhere")
+    titles, link = list(places), cache(lambda i, first, last, named: places[titles[i]].link(first, last, named))
+    pages = {}
+    for title, spots in found.items():
+        for at, refs in spots.items():
+            groups, before = {}, None
+            for i, first, last in sorted(refs):
+                books = groups.setdefault(places[titles[i]].book["collection"], [])
+                if i != before:
+                    books.append([])
+                books[-1].append(link(i, first, last, i != before))
+                before = i
+            pages.setdefault(title, {})[at] = len(refs), "\n".join(
+                f"<p><b>{label(name, COLLECTIONS[name])}</b> " + " · ".join(", ".join(b) for b in books) + "</p>" for name, books in groups.items())
+    return pages
+
+
+def build_book(book, site, allowed, connected):
     global citing
     numbering, words = book["numbering"], {key: book.get(key, word) for key, word in WORDS[book["numbering"]].items()}
     midrash = layout(book["slug"])[0] if numbering == "midrash" else None
@@ -628,6 +731,9 @@ def build_book(book, site, allowed):
             if blocks:
                 out.append(f'<details class="commentary {only(hebrew, english)}"><summary>{label("Commentary", "מפרשים")} {count(shown, hebrew, english)}{where}</summary>\n'
                            + "\n".join(blocks) + "\n</details>")
+            if at in connected:
+                total, html = connected[at]
+                out.append(f'<details class="connections"><summary>{label("Connections", "קישורים")} ({total}){where}</summary>\n{html}\n</details>')
             out.append("</li>")
         out += ["</ol>", bottom]
         path = DIST / book["slug"] / address(n) / "index.html"
@@ -729,11 +835,11 @@ def share_verses(verses):
     VERSES.update(verses)
 
 
-def run_book(book, site, allowed):
+def run_book(book, site, allowed, connected):
     """Build one book in a worker process and hand back its tallies."""
     unlinked.clear()  # a worker may build more than one book
     dropped.clear()
-    return build_book(book, site, allowed), unlinked, dropped
+    return build_book(book, site, allowed, connected), unlinked, dropped
 
 
 def main():
@@ -743,8 +849,9 @@ def main():
     used = {}
     for book in config["books"]:
         VERSES[book["title"]] = book["slug"], set(load(book, book, config["allowed_licenses"])["he"]), book["numbering"]
+    connected = connections()
     with ProcessPoolExecutor(5, initializer=share_verses, initargs=(VERSES,)) as pool:
-        jobs = [pool.submit(run_book, book, site, config["allowed_licenses"]) for book in config["books"]]
+        jobs = [pool.submit(run_book, book, site, config["allowed_licenses"], connected.get(book["title"], {})) for book in config["books"]]
         for book, job in zip(config["books"], jobs):
             rows, plain, tags = job.result()
             used.setdefault(book.get("collection", config["name"]), []).extend(rows)

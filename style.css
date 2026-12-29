@@ -26,7 +26,8 @@ body:has(#show-he:checked) .verses h2 a[data-n]::after { content: attr(data-he);
 .verses h2 a { color: var(--muted); text-decoration: none; }
 .verses > li:target h2 a { font-weight: bold; text-decoration: underline; }
 summary { cursor: pointer; padding: .25rem 0; font-family: system-ui, sans-serif; font-size: .9rem; }
-.commentary > summary { color: var(--muted); }
+.commentary > summary, .connections > summary { color: var(--muted); }
+.connections p { margin-inline-start: 1rem; font-size: .95rem; }
 .commentary > details { margin-inline-start: 1rem; border-inline-start: 2px solid var(--line); padding-inline-start: .8rem; }
 .comment + .comment { border-top: 1px dotted var(--line); margin-top: .8rem; padding-top: .4rem; }
 .notes { font-size: .9em; }
@@ -51,7 +52,7 @@ body:has(#show-en:checked) .n-en, body:has(#show-he:checked) .n-he { display: in
 body:has(#show-he:checked) .t-en { display: none; }
 body:has(#show-he:checked) .t-he { display: inline; }
 body:has(#show-he:checked) :is(main, footer) { direction: rtl; }
-body:has(#show-he:checked) .commentary summary { font-size: 1.05rem; }
+body:has(#show-he:checked) :is(.commentary summary, .connections summary, .connections p) { font-size: 1.05rem; }
 .toggle { direction: ltr; }
 
 /* Side by side when both languages show and there is room; otherwise stacked.

@@ -2,7 +2,7 @@
 
 Jewish texts, plain and simple: <https://rneiss.github.io/torahDotTxt/>
 
-A static site of the Tanakh and classic midrash with commentaries, in plain HTML and CSS with no JavaScript. Each verse or section has its commentaries nested under it in `<details>` elements.
+A static site of the Tanakh and classic midrash with commentaries, in plain HTML and CSS with no JavaScript. Each verse or section has its commentaries nested under it in `<details>` elements, and a list of connections: Sefaria's links between the books of both sites, except those of type "related", which are only loosely thematic.
 
 The Mishnah and Talmud are a second site, [talmudDotTxt](https://github.com/rneiss/talmudDotTxt), to leave room for both to grow under GitHub Pages' size limit. It has only its own settings and books, and uses the scripts and styles here.
 

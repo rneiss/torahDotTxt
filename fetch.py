@@ -4,8 +4,8 @@
 Run it from the folder of the site to work on: this one, or one such as talmudDotTxt
 that has only a config.toml and books/ and borrows the scripts from here.
 
-The first run also streams Sefaria's links export (about 700 MB) and keeps only
-the rows that attach commentaries to verses in these books.
+The first run also streams Sefaria's links export (about 700 MB) and keeps only the rows that
+attach commentaries to verses in these books, or that connect the books of the two sites.
 """
 import csv, hashlib, io, json, re, sys, tomllib, urllib.error, urllib.request
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -19,6 +19,7 @@ UPDATED = SITE / "last-updated.txt"  # date of the last full download, shown in 
 INDEX = "https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json"
 BUCKET = "https://storage.googleapis.com/storage/v1/b/sefaria-export/o?prefix=links/links"
 LINKS = "https://storage.googleapis.com/sefaria-export/"
+CONNECTIONS = CACHE / "connections.json"  # links between the books of both sites
 IMAGE = re.compile(r"https://textimages\.sefaria\.org/[^\"\\\s<>]+")
 
 
@@ -92,34 +93,52 @@ def matches(pattern, title):
     return title.strip() == pattern
 
 
-def link_rows(name, titles):
-    """Return every (book, commentary ref, verse ref) in one links CSV."""
-    found = []
+def title_of(ref, titles):
+    """The book a ref is in: "Midrash Tanchuma, Noach 3:1" is in Midrash Tanchuma. None if it is not one of these."""
+    while ref not in titles and " " in ref:
+        ref = ref.rpartition(" ")[0].rstrip(",")
+    return ref if ref in titles else None
+
+
+def link_rows(name, titles, books):
+    """From one links CSV, return every (book, commentary ref, verse ref) for the books in `titles`,
+    and every pair of refs that are both in `books`."""
+    found, pairs = [], []
     with urllib.request.urlopen(LINKS + name, timeout=60) as r:
         for row in csv.reader(io.TextIOWrapper(r, "utf-8", newline="")):
-            if len(row) < 7 or row[2] not in ("commentary", "targum"):
+            if len(row) < 7:
+                continue
+            # Sefaria's "related" means only a general thematic connection, so those are left out.
+            if row[2].strip().lower() != "related" and title_of(row[0], books) and title_of(row[1], books):
+                pairs.append(row[:2])
+            if row[2] not in ("commentary", "targum"):
                 continue
             for verse, ref, title in ((row[0], row[1], row[3]), (row[1], row[0], row[4])):
                 if title in titles:
                     found.append((title, ref, verse))
-    return found
+    return found, pairs
 
 
-def fetch_links(books, refresh):
+def fetch_links(books, connected, refresh):
+    """`books` have commentaries placed by links; `connected` are the titles on both sites."""
     need = {b["title"]: b["slug"] for b in books if refresh or not links_path(b["slug"]).exists()}
-    if not need:
+    connected = sorted(connected)
+    old = json.loads(CONNECTIONS.read_text()) if CONNECTIONS.exists() and not refresh else {}
+    if not need and old.get("titles") == connected:
         return
     with urllib.request.urlopen(BUCKET, timeout=60) as r:
         names = [o["name"] for o in json.load(r)["items"] if o["name"][11:-4].isdigit()]
-    print(f"Reading {len(names)} links files for {', '.join(need)}; this takes a few minutes...", flush=True)
-    pairs = {title: set() for title in need}
+    print(f"Reading {len(names)} links files; this takes a few minutes...", flush=True)
+    pairs, connections = {title: set() for title in need}, set()
     with ProcessPoolExecutor(6) as pool:
-        for rows in pool.map(link_rows, names, [set(need)] * len(names)):
+        for rows, both in pool.map(link_rows, names, [set(need)] * len(names), [set(connected)] * len(names)):
+            connections.update(map(tuple, both))
             for title, ref, verse in rows:
                 pairs[title].add((ref, verse))
     for title, slug in need.items():
         links_path(slug).parent.mkdir(parents=True, exist_ok=True)
         links_path(slug).write_text(json.dumps(sorted(pairs[title]), ensure_ascii=False))
+    CONNECTIONS.write_text(json.dumps({"titles": connected, "links": sorted(connections)}, ensure_ascii=False))
 
 
 def main():
@@ -131,11 +150,11 @@ def main():
         index.setdefault((e["title"], e["language"]), []).append(e)
     config = load_config()
     books = config["books"]
-    cited = []
-    if config.get("link_citations"):  # the companion's verses, to tell which cited ones exist
-        cited = [{"title": b["title"], "he": b["he"], "commentaries": []} for b in load_config((SITE / config["companion"]).resolve())["books"] if b["numbering"] == "verse"]
-    jobs, problems = {}, []
-    for book in books + cited:
+    others = []
+    if "companion" in config:  # its texts without commentaries, to tell which of the places linked to exist
+        others = [{**b, "en": b["en"] if b["numbering"] == "midrash" else [], "commentaries": []} for b in load_config((SITE / config["companion"]).resolve())["books"]]
+    jobs, problems, own = {}, [], set()
+    for book in books + others:
         for text in [book, *book["commentaries"]]:
             for lang, language in (("en", "English"), ("he", "Hebrew")):
                 for pin in versions(text, lang):
@@ -146,16 +165,17 @@ def main():
                         problems.append(f"{text['title']} [{lang}] {pin!r}: {len(urls)} matches")
                     else:
                         jobs[cache_path(text["title"], lang, pin)] = urls[0]
+                        if book in books:
+                            own.add(cache_path(text["title"], lang, pin))
     if problems:
         sys.exit("Cannot resolve versions:\n  " + "\n  ".join(problems))
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(lambda j: download(j[1], j[0], refresh), jobs.items()))
         list(pool.map(lambda b: download(LINKS + "schemas/" + b["title"].replace(" ", "_") + ".json", schema_path(b["slug"]), refresh),
-                      [b for b in books if b["numbering"] in ("daf", "midrash")]))
-        list(pool.map(download_image, {url for path in jobs for url in IMAGE.findall(path.read_text())}))
+                      [b for b in books if b["numbering"] == "daf"] + [b for b in books + others if b["numbering"] == "midrash"]))
+        list(pool.map(download_image, {url for path in own for url in IMAGE.findall(path.read_text())}))
     linked = [b for b in books if any(c.get("placement") == "links" for c in b["commentaries"])]
-    if linked:
-        fetch_links(linked, refresh)
+    fetch_links(linked, {b["title"] for b in books + others}, refresh)
     if full:
         UPDATED.write_text(f"{datetime.now(timezone.utc):%Y-%m-%d}\n")
     print(f"{len(jobs)} files in {CACHE}")
