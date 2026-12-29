@@ -2,7 +2,7 @@
 
 Jewish texts, plain and simple: <https://rneiss.github.io/torahDotTxt/>
 
-A static site of the Tanakh with its commentaries, in plain HTML and CSS with no JavaScript. Each verse has its commentaries nested under it in `<details>` elements.
+A static site of the Tanakh and classic midrash with commentaries, in plain HTML and CSS with no JavaScript. Each verse or section has its commentaries nested under it in `<details>` elements.
 
 The Mishnah and Talmud are a second site, [talmudDotTxt](https://github.com/rneiss/talmudDotTxt), to leave room for both to grow under GitHub Pages' size limit. It has only its own settings and books, and uses the scripts and styles here.
 
@@ -23,6 +23,7 @@ To make links between the two sites open your own copies, use `python3 build.py 
 
 - `config.toml`: title, tagline, allowed licenses and the list of books
 - `books/*.toml`: the commentaries for each book and the exact version of each text (fields are explained in `books/genesis.toml`)
+  - A midrash has `numbering = "midrash"` and gets a page for each chapter or named section. `divisions = "Parasha"` makes a page for each parashah instead, `sections = true` lists the parts of each page on the book's own page, and `page`, `pages`, `he_pages` and so on change what pages are called.
 - `about.html`: the About page
 - `style.css`: all styling, including the Hebrew/English switch
 

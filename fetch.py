@@ -43,7 +43,7 @@ def image_path(url):
 
 
 def schema_path(slug):
-    """Sefaria's description of a tractate, which says where its chapters begin and end."""
+    """Sefaria's description of a book: where a tractate's chapters begin and end, or the names of a midrash's sections."""
     return CACHE / "schemas" / f"{slug}.json"
 
 
@@ -133,7 +133,7 @@ def main():
     books = config["books"]
     cited = []
     if config.get("link_citations"):  # the companion's verses, to tell which cited ones exist
-        cited = [{"title": b["title"], "he": b["he"], "commentaries": []} for b in load_config((SITE / config["companion"]).resolve())["books"]]
+        cited = [{"title": b["title"], "he": b["he"], "commentaries": []} for b in load_config((SITE / config["companion"]).resolve())["books"] if b["numbering"] == "verse"]
     jobs, problems = {}, []
     for book in books + cited:
         for text in [book, *book["commentaries"]]:
@@ -151,10 +151,11 @@ def main():
     with ThreadPoolExecutor(8) as pool:
         list(pool.map(lambda j: download(j[1], j[0], refresh), jobs.items()))
         list(pool.map(lambda b: download(LINKS + "schemas/" + b["title"].replace(" ", "_") + ".json", schema_path(b["slug"]), refresh),
-                      [b for b in books if b["numbering"] == "daf"]))
+                      [b for b in books if b["numbering"] in ("daf", "midrash")]))
         list(pool.map(download_image, {url for path in jobs for url in IMAGE.findall(path.read_text())}))
-    if any(c.get("placement") == "links" for b in books for c in b["commentaries"]):
-        fetch_links(books, refresh)
+    linked = [b for b in books if any(c.get("placement") == "links" for c in b["commentaries"])]
+    if linked:
+        fetch_links(linked, refresh)
     if full:
         UPDATED.write_text(f"{datetime.now(timezone.utc):%Y-%m-%d}\n")
     print(f"{len(jobs)} files in {CACHE}")

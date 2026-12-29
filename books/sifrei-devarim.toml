@@ -1,0 +1,15 @@
+title = "Sifrei Devarim"
+he_title = "ספרי דברים"
+collection = "Midrash"
+numbering = "midrash"
+section = "Halakhic Midrash"
+en = "Trans. by Marty Jaffee, 2015"
+he = "Sefaria Vocalized Edition"
+divisions = "Parasha"  # a page for each parashah, from Sefaria's schema
+sections = true  # list the sections of each
+page = ""
+he_page = ""
+pages = "Parashot"
+he_pages = "פרשות"
+all = "כל הפרשות"
+commentaries = []

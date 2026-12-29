@@ -1,0 +1,13 @@
+title = "Sifra"
+he_title = "ספרא"
+collection = "Midrash"
+numbering = "midrash"
+section = "Halakhic Midrash"
+en = ["Sifra by Rabbi Shraga Silverstein", "Sefaria Community Translation"]
+he = "Venice 1545"
+license_he = "Public Domain"  # the export says unknown
+sections = true  # list the chapters of each part
+pages = "Parts"
+he_pages = "חלקים"
+all = "כל החלקים"
+commentaries = []

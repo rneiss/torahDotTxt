@@ -18,4 +18,9 @@ books = [
     "hosea", "joel", "amos", "obadiah", "jonah", "micah", "nahum", "habakkuk", "zephaniah", "haggai", "zechariah", "malachi",
     "psalms", "proverbs", "job", "song-of-songs", "ruth", "lamentations", "ecclesiastes", "esther",
     "daniel", "ezra", "nehemiah", "1-chronicles", "2-chronicles",
+    # Midrash
+    "bereshit-rabbah", "shemot-rabbah", "vayikra-rabbah", "bamidbar-rabbah", "devarim-rabbah",
+    "shir-hashirim-rabbah", "ruth-rabbah", "eikhah-rabbah", "kohelet-rabbah", "esther-rabbah",
+    "midrash-tanchuma", "midrash-tanchuma-buber", "pirkei-derabbi-eliezer",
+    "mekhilta-derabbi-yishmael", "sifra", "sifrei-bamidbar", "sifrei-devarim",
 ]

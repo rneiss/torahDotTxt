@@ -1,0 +1,12 @@
+title = "Mekhilta DeRabbi Yishmael"
+he_title = "מכילתא דרבי ישמעאל"
+collection = "Midrash"
+numbering = "midrash"
+section = "Halakhic Midrash"
+en = ["Mechilta, translated by Rabbi Shraga Silverstein*", "Sefaria Community Translation"]
+he = "Beeri Edition, Koren, Jerusalem, 2019"
+sections = true  # list the chapters of each tractate
+pages = "Tractates"
+he_pages = "מסכתות"
+all = "כל המסכתות"
+commentaries = []

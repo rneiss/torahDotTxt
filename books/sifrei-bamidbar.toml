@@ -1,0 +1,15 @@
+title = "Sifrei Bamidbar"
+he_title = "ספרי במדבר"
+collection = "Midrash"
+numbering = "midrash"
+section = "Halakhic Midrash"
+en = ["Sifrei by Rabbi Shraga Silverstein", "Sefaria Community Translation"]
+he = "Wikisource"
+divisions = "Parasha"  # a page for each parashah, from Sefaria's schema
+sections = true  # list the sections of each
+page = ""
+he_page = ""
+pages = "Parashot"
+he_pages = "פרשות"
+all = "כל הפרשות"
+commentaries = []

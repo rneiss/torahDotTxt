@@ -1,0 +1,28 @@
+title = "Kohelet Rabbah"
+he_title = "קהלת רבה"
+collection = "Midrash"
+numbering = "midrash"
+section = "Midrash Rabbah"
+en = "The Sefaria Midrash Rabbah, 2022"
+he = "Midrash Rabbah -- TE"
+
+[[commentaries]]
+name = "Matnot Kehunah"
+he_name = "מתנות כהונה"
+title = "Matnot Kehunah on Kohelet Rabbah"
+group = "Acharonim"
+he = "Midrash Rabbah, Vilna, 1878"
+
+[[commentaries]]
+name = "Etz Yosef"
+he_name = "עץ יוסף"
+title = "Etz Yosef on Kohelet Rabbah"
+group = "Acharonim"
+he = "Midrash Rabbah, with Etz Yosef, Warsaw, 1867"
+
+[[commentaries]]
+name = "Maharzu"
+he_name = "מהרז\"ו"
+title = "Perush Maharzu on Kohelet Rabbah"
+group = "Acharonim"
+he = "Midrash Rabbah, Vilna, 1878"
