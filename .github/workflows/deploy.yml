@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 9 3 * *"  # the 3rd of each month, after Sefaria refreshes its export
-    - cron: "23 */3 * * *"  # every three hours, but builds only if talmudDotTxt has changed
+    - cron: "23 8 * * *"  # every night (3 or 4 a.m. Eastern), but builds only if talmudDotTxt has changed
 
 concurrency:
   group: pages
@@ -24,7 +24,7 @@ jobs:
       - id: compare
         env:
           OWNER: ${{ github.repository_owner }}
-          ROUTINE: ${{ github.event.schedule == '23 */3 * * *' }}
+          ROUTINE: ${{ github.event.schedule == '23 8 * * *' }}
         run: |
           build=true
           if [ "$ROUTINE" = true ]; then
