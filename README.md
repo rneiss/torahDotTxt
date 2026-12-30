@@ -1,6 +1,6 @@
 # Torah.txt
 
-Jewish texts, plain and simple: <https://rneiss.github.io/torahDotTxt/>
+Jewish texts, plain and simple: <https://torahdottxt.org/>
 
 A static site of the Tanakh and classic midrash with commentaries, in plain HTML and CSS with no JavaScript. Each verse or section has its commentaries nested under it in `<details>` elements, and a list of connections: Sefaria's links between the books of both sites, except those of type "related", which are only loosely thematic.
 
@@ -31,7 +31,7 @@ To make links between the two sites open your own copies, use `python3 build.py 
 
 ## Texts and licenses
 
-The texts come from the [Sefaria export](https://github.com/Sefaria/Sefaria-Export) and are not stored in this repository. Each has its own license, listed on the site under [Versions and licenses](https://rneiss.github.io/torahDotTxt/credits.html). Some do not allow commercial use. The build stops if a text's license is not on the allowed list.
+The texts come from the [Sefaria export](https://github.com/Sefaria/Sefaria-Export) and are not stored in this repository. Each has its own license, listed on the site under [Versions and licenses](https://torahdottxt.org/credits.html). Some do not allow commercial use. The build stops if a text's license is not on the allowed list.
 
 ## License
 
