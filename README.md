@@ -17,7 +17,7 @@ python3 build.py    # write the site to dist/
 
 To make links between the two sites open your own copies, use `python3 build.py --local`.
 
-`python3 fetch.py --refresh` downloads everything again. Pushing to `main` builds and publishes the site with the latest texts from the export, and so does a scheduled run on the 3rd of each month, which also commits the date to `last-updated.txt`. Each build also records the versions and licenses it used in `credits.json`, which the other site reads for its credits page.
+`python3 fetch.py --refresh` downloads everything again. Pushing to `main` builds and publishes the site with the latest texts from the export, and so does a scheduled run on the 3rd of each month, which also commits the date to `last-updated.txt`. Each build also records the versions and licenses it used in `credits.json`, which the other site reads for its credits page. It also lists every page in `sitemap.txt` for search engines.
 
 ## Changing things
 

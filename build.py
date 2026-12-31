@@ -1087,6 +1087,9 @@ def main():
         shutil.copy(CODE / name, DIST)
     shutil.copytree(CODE / "fonts", DIST / "fonts")
     (DIST / ".nojekyll").touch()
+    # For search engines: every page's address, one to a line.
+    (DIST / "sitemap.txt").write_text("".join(config["site_url"] + path.relative_to(DIST).as_posix().removesuffix("index.html") + "\n"
+                                              for path in sorted(DIST.rglob("*.html"))))
     if unlinked:
         print("  references left as plain text:", dict(unlinked))
     if dropped:
