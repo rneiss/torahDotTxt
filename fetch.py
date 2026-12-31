@@ -54,7 +54,7 @@ def load_config(folder=SITE):
     if not (folder / "config.toml").exists():
         sys.exit(f"No config.toml in {folder}. Run this from a site's folder.")
     shared = tomllib.loads((CODE / "config.toml").read_text())
-    config = {key: shared[key] for key in ("site_title", "tagline", "allowed_licenses")}
+    config = {key: shared[key] for key in ("site_title", "tagline", "goatcounter", "allowed_licenses") if key in shared}
     config |= tomllib.loads((folder / "config.toml").read_text())
     config["books"] = [{"slug": slug, "numbering": config.get("numbering", "verse"), **tomllib.loads((folder / "books" / f"{slug}.toml").read_text())}
                        for slug in config["books"]]

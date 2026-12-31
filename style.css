@@ -106,7 +106,7 @@ body:not(:has(#show-both:checked)) .verses > li > :is(.pair, .n-en) + details { 
 
 /* For screen readers and keyboards. */
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: absolute; left: -999rem; }
+.skip, .counter { position: absolute; left: -999rem; }
 .skip:focus { left: 1rem; top: .5rem; z-index: 2; padding: .25rem .5rem; background: Canvas; }
 .verses:focus { outline: none; }
 .footnote-marker a { text-decoration: none; }

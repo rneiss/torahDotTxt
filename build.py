@@ -3,15 +3,15 @@
 
 Run it from the folder of the site to build, as with fetch.py.
 """
-import base64, json, re, shutil, sys, tomllib
+import base64, json, os, re, shutil, sys, tomllib
 from bisect import bisect_left, bisect_right
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 from functools import cache
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urlencode, urlparse
 
 from fetch import CODE, CONNECTIONS, SITE, UPDATED, cache_path, image_path, links_path, load_config, schema_path, title_of, versions
 
@@ -522,8 +522,20 @@ def page(title, content, depth, site, skip="main"):
 """
 
 
+def counter(path, html):
+    """An invisible image that counts a visit to this page, without JavaScript. Only in the copy
+    GitHub publishes, so that builds opened on a computer are not counted."""
+    if "goatcounter" not in CONFIG or "GITHUB_ACTIONS" not in os.environ:
+        return ""
+    # The full address, since both sites share one account.
+    address = urlparse(CONFIG["site_url"]).netloc + "/" + path.relative_to(DIST).as_posix().removesuffix("index.html")
+    title = unescape(re.search("<title>(.*?)</title>", html)[1])
+    return f'<img class="counter" src="https://{CONFIG["goatcounter"]}.goatcounter.com/count?{escape(urlencode({"p": address, "t": title}))}" alt="" width="1" height="1">\n'
+
+
 def write(path, html):
     path.parent.mkdir(parents=True, exist_ok=True)
+    html = html.replace("</body>", counter(path, html) + "</body>")
     html = html.replace(' class=""', "").replace('class="comment "', 'class="comment"').replace('class="commentary "', 'class="commentary"')
     path.write_text(html, encoding="utf-8")
 

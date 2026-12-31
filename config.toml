@@ -1,4 +1,4 @@
-# site_title, tagline and allowed_licenses also apply to talmudDotTxt, which borrows
+# site_title, tagline, goatcounter and allowed_licenses also apply to talmudDotTxt, which borrows
 # this folder's scripts, styles, About page and pictures.
 #
 # Every text is pinned to a named Sefaria version. fetch.py fails if a version
@@ -7,6 +7,7 @@ site_title = "Torah.txt"
 tagline = "Jewish texts in their simplest form: plain HTML pages with no bloated JavaScript, no AI assistant, no accounts, no popups, no social feeds.\nThe rest is commentary (and it's collapsed by default.)"
 name = "Tanakh"  # the heading its books are under on the home page
 site_url = "https://torahdottxt.org/"  # link previews need the full address of the image
+goatcounter = "torahdottxt"  # counts visits to each page, at torahdottxt.goatcounter.com; delete to stop
 allowed_licenses = ["Public Domain", "CC0", "CC-BY", "CC-BY-SA", "CC-BY-NC"]
 
 companion = "../talmudDotTxt"  # also listed on the home page
