@@ -482,14 +482,39 @@ def footer(root):
 </footer>"""
 
 
-def preview(title):
-    """What apps show when someone shares a link, and the browser tab's icon."""
+# Named first in descriptions, being the ones most people look for.
+WELL_KNOWN = ["Rashi", "Tosafot", "Ramban", "Ibn Ezra", "Sforno", "Radak", "Rambam", "Bartenura", "Tosafot Yom Tov", "Steinsaltz", "Onkelos", "Malbim"]
+
+
+def languages(he, en):
+    """A page counts as being in English if at least half of its passages are."""
+    return "in Hebrew and English" if en * 2 >= he else "in Hebrew"
+
+
+def with_commentaries(names):
+    """The end of a description: ", with Rashi, Ramban, Ibn Ezra and 62 other commentaries"."""
+    names = sorted(names, key=lambda name: WELL_KNOWN.index(name) if name in WELL_KNOWN else len(WELL_KNOWN))
+    if len(names) > 4:
+        names[3:] = [f"{len(names) - 3} other commentaries"]
+    return ", with " + " and ".join(filter(None, (", ".join(names[:-1]), names[-1]))) if names else ""
+
+
+def opening(raw, lang):
+    """The first words of a passage, without its notes."""
+    text = re.sub(r'<sup class="footnote-marker">.*?</sup>', "", clean(raw, lang)[0])
+    text = " ".join(unescape(re.sub(r"<[^>]*>", "", re.sub(r"<br[^>]*>", " ", text))).split())
+    return text if len(text) <= 90 else text[:90].rsplit(" ", 1)[0].rstrip(" ,;:.–—-") + "…"
+
+
+def preview(title, about):
+    """What search engines and apps show for a link to this page."""
     tagline = escape(CONFIG["tagline"].replace("\n", " "))
-    return f"""<meta name="description" content="{tagline}">
+    about = escape(about) or tagline
+    return f"""<meta name="description" content="{about}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{escape(CONFIG["site_title"])}">
 <meta property="og:title" content="{title}">
-<meta property="og:description" content="{tagline}">
+<meta property="og:description" content="{about}">
 <meta property="og:image" content="{escape(CONFIG["site_url"])}preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -497,7 +522,8 @@ def preview(title):
 <meta name="twitter:card" content="summary_large_image">"""
 
 
-def page(title, content, depth, site, skip="main"):
+def page(title, content, depth, site, skip="main", about=""):
+    """A whole page. `about` describes it to search engines; without one, they get the site's tagline."""
     name = escape(title) + ("" if title == site else " – " + escape(site))
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -505,7 +531,7 @@ def page(title, content, depth, site, skip="main"):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{name}</title>
-{preview(name)}
+{preview(name, about)}
 <link rel="icon" type="image/png" href="{'../' * depth}icon.png">
 <link rel="apple-touch-icon" href="{'../' * depth}icon.png">
 <link rel="stylesheet" href="{'../' * depth}style.css">
@@ -522,13 +548,18 @@ def page(title, content, depth, site, skip="main"):
 """
 
 
+def address_of(path):
+    """A page's address on the published site."""
+    return CONFIG["site_url"] + path.relative_to(DIST).as_posix().removesuffix("index.html")
+
+
 def counter(path, html):
     """An invisible image that counts a visit to this page, without JavaScript. Only in the copy
     GitHub publishes, so that builds opened on a computer are not counted."""
     if "goatcounter" not in CONFIG or "GITHUB_ACTIONS" not in os.environ:
         return ""
     # The full address, since both sites share one account.
-    address = urlparse(CONFIG["site_url"]).netloc + "/" + path.relative_to(DIST).as_posix().removesuffix("index.html")
+    address = address_of(path).removeprefix("https://")
     title = unescape(re.search("<title>(.*?)</title>", html)[1])
     return f'<img class="counter" src="https://{CONFIG["goatcounter"]}.goatcounter.com/count?{escape(urlencode({"p": address, "t": title}))}" alt="" width="1" height="1">\n'
 
@@ -536,6 +567,8 @@ def counter(path, html):
 def write(path, html):
     path.parent.mkdir(parents=True, exist_ok=True)
     html = html.replace("</body>", counter(path, html) + "</body>")
+    # Links here end in index.html, so tell search engines that both addresses are one page.
+    html = html.replace("</head>", f'<link rel="canonical" href="{address_of(path)}">\n</head>', 1)
     html = html.replace(' class=""', "").replace('class="comment "', 'class="comment"').replace('class="commentary "', 'class="commentary"')
     path.write_text(html, encoding="utf-8")
 
@@ -899,10 +932,17 @@ def build_book(book, site, allowed, connected):
         path = DIST / book["slug"] / address(n) / "index.html"
         # Within a chapter, use a bare #v3 so the page (and the language toggle) is not reloaded.
         html = "\n".join(out).replace(f'href="../../{book["slug"]}/{address(n)}/index.html#', 'href="#')
-        write(path, page(heading(n)[0], html, 2, site, "verses"))
+        title = f"{heading(n)[0]} ({heading(n)[1]}) " + languages(*(sum((n, v) in base[lang] for v in verses[n]) for lang in ("he", "en")))
+        here = [c["name"] for c, t in texts if any((n, v) in t[lang] for lang in ("he", "en") for v in verses[n])]
+        first = (n, verses[n][0])
+        lang = "en" if any(base["en"].get(first, {}).values()) else "he"
+        starts = opening(next(iter(base[lang].get(first, {"": ""}).values())), lang)
+        write(path, page(title, html, 2, site, "verses", f"{title}{with_commentaries(here)}." + (f" Begins: “{starts}”" if starts else "")))
         sizes.append((path.stat().st_size, n))
+    title = f'{book["title"]} ({book["he_title"]}) {languages(len(base["he"]), len(base["en"]))}'
     write(DIST / book["slug"] / "index.html",
-          page(book["title"], f'<h1>{book["title"]} <span lang="he" dir="rtl">{book["he_title"]}</span></h1>\n{page_list(book, pages, verses)}', 1, site))
+          page(title, f'<h1>{book["title"]} <span lang="he" dir="rtl">{book["he_title"]}</span></h1>\n{page_list(book, pages, verses)}', 1, site,
+               about=f"{title}{with_commentaries([c['name'] for c, _ in texts])}. {len(pages)} {words['pages'].lower() if len(pages) > 1 else 'chapter'}."))
     big, chapter = max(sizes)
     print(f"{book['title']}: {len(pages)} {words['pages'].lower()}, {sum(s for s, _ in sizes) / 1e6:.1f} MB, largest is {called(chapter)[0]} at {big / 1e6:.2f} MB")
     counts = {}  # {commentary: (Hebrew name, group, comments, how many have English)}
@@ -1074,11 +1114,14 @@ def main():
             dropped.update(tags)
     write(DIST / "index.html", page(site, f'<h1>{escape(site)}</h1>\n<p class="tagline">{escape(config["tagline"]).replace(chr(10), "<br><br>")}</p>\n{contents()}', 0, site))
     if any(book["section"] == "Torah" for book in config["books"]):
-        write(DIST / "parshiot.html", page("Parshiot and haftarot", parshiot_page(), 0, site))
-    write(DIST / "about.html", page("About", (CODE / "about.html").read_text(), 0, site))
+        write(DIST / "parshiot.html", page("Parshiot and haftarot", parshiot_page(), 0, site,
+                                             about="The weekly Torah portions, with links to each aliyah and haftarah."))
+    write(DIST / "about.html", page("About", (CODE / "about.html").read_text(), 0, site, about="About " + site + ": " + config["tagline"].replace("\n", " ")))
     credits_page, translated, commentaries = all_credits(used, translated, commentaries)
-    write(DIST / "credits.html", page("Versions and licenses", credits_page, 0, site))
-    write(DIST / "translations.html", page("Translations", translations(translated, commentaries), 0, site))
+    write(DIST / "credits.html", page("Versions and licenses", credits_page, 0, site,
+                                       about=f"The edition, translation and license of every text on {site}."))
+    write(DIST / "translations.html", page("Translations", translations(translated, commentaries), 0, site,
+                                            about="How much of each book and commentary has an English translation here."))
     # Browsers wait for the stylesheet before drawing a page, so a font inside it cannot arrive late.
     style = re.sub(r"fonts/(TaameyFrankCLM-(?:Medium|Bold)\.woff2)", lambda m: "data:font/woff2;base64," + base64.b64encode(
         (CODE / m[0]).read_bytes()).decode(), (CODE / "style.css").read_text())
@@ -1088,8 +1131,7 @@ def main():
     shutil.copytree(CODE / "fonts", DIST / "fonts")
     (DIST / ".nojekyll").touch()
     # For search engines: every page's address, one to a line.
-    (DIST / "sitemap.txt").write_text("".join(config["site_url"] + path.relative_to(DIST).as_posix().removesuffix("index.html") + "\n"
-                                              for path in sorted(DIST.rglob("*.html"))))
+    (DIST / "sitemap.txt").write_text("".join(address_of(path) + "\n" for path in sorted(DIST.rglob("*.html"))))
     if unlinked:
         print("  references left as plain text:", dict(unlinked))
     if dropped:
